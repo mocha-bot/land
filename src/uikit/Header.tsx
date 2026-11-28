@@ -19,11 +19,11 @@ import {
   useBreakpointValue,
   useDisclosure,
 } from '@chakra-ui/react';
-import getConfig from 'next/config';
 import NextImage from 'next/image';
 import NextLink from 'next/link';
 import { useEffect, useState } from 'react';
 
+import { publicRuntimeConfig } from '@/config/runtime';
 import { hasSessionHint } from '@/lib/session';
 import { solutions } from '@/modules/solutions/data';
 import { SolutionCard } from '@/modules/solutions/SolutionCard';
@@ -36,8 +36,6 @@ interface UserProfile {
   username?: string;
   avatar_url?: string;
 }
-
-const { publicRuntimeConfig } = getConfig();
 
 interface NavItem {
   label: string;

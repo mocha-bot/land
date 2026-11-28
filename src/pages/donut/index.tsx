@@ -4,7 +4,6 @@ import type { GetStaticPropsContext } from 'next';
 import { i18n } from 'next-i18next/pages';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { generateNextSeo } from 'next-seo/pages';
-import getConfig from 'next/config';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 
@@ -13,6 +12,7 @@ import {
   StaggerContainer,
   staggerItem,
 } from '@/components/AnimateOnView/AnimateOnView';
+import { publicRuntimeConfig } from '@/config/runtime';
 import {
   buildCanonical,
   buildLanguageAlternates,
@@ -24,8 +24,6 @@ import { DonutMatchCard } from '@/modules/donut/DonutMatchCard';
 import Button from '@/uikit/Button';
 import { Container } from '@/uikit/Container';
 import { Layout } from '@/uikit/Layout';
-
-const { publicRuntimeConfig } = getConfig();
 
 const FEATURES = [
   {
@@ -98,7 +96,7 @@ const USE_CASES = [
 function Donut() {
   const { locale } = useRouter();
   const canonical = buildCanonical('/donut', locale);
-  const { publicRuntimeConfig: config } = getConfig();
+  const config = publicRuntimeConfig;
 
   return (
     <>

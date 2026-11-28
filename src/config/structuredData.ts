@@ -1,8 +1,6 @@
-import getConfig from 'next/config';
+import { publicRuntimeConfig } from '@/config/runtime';
 
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from './seo';
-
-const { publicRuntimeConfig } = getConfig() ?? { publicRuntimeConfig: {} };
 
 export const organizationJsonLd = () => {
   const sameAs = [

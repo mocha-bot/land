@@ -1,12 +1,10 @@
-import getConfig from 'next/config';
 import { z } from 'zod';
 
+import { publicRuntimeConfig } from '@/config/runtime';
 import { axios } from '@/lib/axios';
 import { hasSessionHint } from '@/lib/session';
 
 import type { Package } from './types';
-
-const { publicRuntimeConfig } = getConfig();
 
 const UserSchema = z.object({
   data: z.object({

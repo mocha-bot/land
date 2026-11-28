@@ -2,12 +2,10 @@ import type { GetStaticPropsContext } from 'next';
 import { i18n, useTranslation } from 'next-i18next/pages';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { generateNextSeo } from 'next-seo/pages';
-import getConfig from 'next/config';
 import Head from 'next/head';
 
 import { ServerErrorUI } from '@/components/ErrorPages/ServerErrorUI';
-
-const { publicRuntimeConfig } = getConfig();
+import { publicRuntimeConfig } from '@/config/runtime';
 
 function Page500() {
   const { t } = useTranslation();

@@ -99,7 +99,8 @@ export const useRoomAddons = () => {
 export const useUserSubscription = (userSerial: string | undefined) => {
   return useQuery({
     queryKey: ['pricing', 'subscription', 'user', userSerial],
-    queryFn: () => getSubscription('user', userSerial!),
+    queryFn: () =>
+      userSerial ? getSubscription('user', userSerial) : Promise.resolve(null),
     enabled: !!userSerial,
     staleTime: 60 * 1000,
   });

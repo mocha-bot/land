@@ -18,11 +18,11 @@ import type { GetStaticPropsContext } from 'next';
 import { i18n } from 'next-i18next/pages';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { generateNextSeo } from 'next-seo/pages';
-import getConfig from 'next/config';
 import Head from 'next/head';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 
+import { publicRuntimeConfig } from '@/config/runtime';
 import {
   buildCanonical,
   buildLanguageAlternates,
@@ -51,8 +51,6 @@ import type { Package } from '@/modules/pricing/types';
 import Button from '@/uikit/Button';
 import { Container } from '@/uikit/Container';
 import { Layout } from '@/uikit/Layout';
-
-const { publicRuntimeConfig } = getConfig();
 
 const cardStyle = {
   bg: 'rgba(255, 255, 255, 0.05)',
@@ -501,7 +499,7 @@ function PackageCardSkeleton() {
 function Pricing() {
   const { locale } = useRouter();
   const canonical = buildCanonical('/pricing', locale);
-  const { publicRuntimeConfig: runtimeConfig } = getConfig();
+  const runtimeConfig = publicRuntimeConfig;
 
   const subscriptions = useSubscriptionPackages();
   const addons = useAddonPackages();

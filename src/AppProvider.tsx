@@ -1,8 +1,9 @@
 import { ChakraProvider } from '@chakra-ui/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import getConfig from 'next/config';
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
+
+import { publicRuntimeConfig } from '@/config/runtime';
 
 import { hasSessionHint } from './lib/session';
 import { theme } from './theme';
@@ -25,7 +26,6 @@ function broadcastLogout() {
 
 function SessionWatcher() {
   useEffect(() => {
-    const { publicRuntimeConfig } = getConfig();
     const apiBaseUrl: string =
       publicRuntimeConfig?.apiBaseUrl ?? 'https://api.mocha-bot.xyz';
     const ssoUrl: string =

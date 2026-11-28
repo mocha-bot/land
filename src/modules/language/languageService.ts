@@ -1,11 +1,8 @@
-import getConfig from 'next/config';
-
+import { publicRuntimeConfig } from '@/config/runtime';
 import { axios } from '@/lib/axios';
 
 import type { Language } from './languageEntity';
 import { ApiLanguageSchema } from './languageEntity';
-
-const { publicRuntimeConfig } = getConfig();
 
 export type GetLanguagesResponse = {
   data: Language[];

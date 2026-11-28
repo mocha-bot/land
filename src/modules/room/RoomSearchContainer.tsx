@@ -23,7 +23,6 @@ import {
   useDisclosure,
 } from '@chakra-ui/react';
 import { Trans, useTranslation } from 'next-i18next/pages';
-import getConfig from 'next/config';
 import NextLink from 'next/link';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { FiFilter as FilterIcon } from 'react-icons/fi';
@@ -31,6 +30,7 @@ import { IoSearch as SearchIcon } from 'react-icons/io5';
 import { LuMoveLeft as BackIcon } from 'react-icons/lu';
 import { useInView } from 'react-intersection-observer';
 
+import { publicRuntimeConfig } from '@/config/runtime';
 import { useSearchRoomInfiniteQuery } from '@/modules/room/roomHook';
 import { debounce } from '@/shared/debounce';
 import { Container } from '@/uikit/Container';
@@ -42,8 +42,6 @@ import {
   RoomSearchFilterContainer,
 } from './RoomSearchFilterContainer';
 import type { Filter as SearchFilter } from './RoomSearchFilterContainer';
-
-const { publicRuntimeConfig } = getConfig();
 
 const CREATE_ROOM_URL = publicRuntimeConfig.createRoomDocsUrl;
 

@@ -16,12 +16,10 @@ import {
   VStack,
 } from '@chakra-ui/react';
 import { useTranslation } from 'next-i18next/pages';
-import getConfig from 'next/config';
 import { GiTwoCoins } from 'react-icons/gi';
 
 import DonationModal from '@/components/DonationModal/DonationModal';
-
-const { publicRuntimeConfig } = getConfig();
+import { publicRuntimeConfig } from '@/config/runtime';
 
 const Arrow = createIcon({
   displayName: 'Arrow',

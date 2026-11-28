@@ -2,9 +2,9 @@ import type { GetStaticPropsContext } from 'next';
 import { i18n } from 'next-i18next/pages';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { generateNextSeo } from 'next-seo/pages';
-import getConfig from 'next/config';
 import Head from 'next/head';
 
+import { publicRuntimeConfig } from '@/config/runtime';
 import {
   buildCanonical,
   buildLanguageAlternates,
@@ -20,8 +20,6 @@ import {
 } from '@/config/structuredData';
 import { FAQ_ITEMS } from '@/modules/landingPage/faqData';
 import { LandingPageContainer } from '@/modules/landingPage/LandingPageContainer';
-
-const { publicRuntimeConfig } = getConfig();
 
 type IndexProps = {
   locale?: string;

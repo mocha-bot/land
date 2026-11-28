@@ -24,7 +24,6 @@ import {
   useToast,
 } from '@chakra-ui/react';
 import dayjs from 'dayjs';
-import getConfig from 'next/config';
 import NextLink from 'next/link';
 import React from 'react';
 import {
@@ -38,6 +37,7 @@ import { IoIosStarOutline as StarIcon } from 'react-icons/io';
 import { LuMoveLeft as BackIcon } from 'react-icons/lu';
 import { MdInfoOutline as InfoIcon } from 'react-icons/md';
 
+import { publicRuntimeConfig } from '@/config/runtime';
 import { useGetLanguagesQuery } from '@/modules/language/languageHooks';
 import Button from '@/uikit/Button';
 import { Container } from '@/uikit/Container';
@@ -56,8 +56,6 @@ const SERVER_BANNER_URL_DESKTOP =
 const SERVER_BANNER_URL_MOBILE =
   '/assets/images/detail-room-server-banner-mobile.png';
 const SERVER_LOGO_URL = '/assets/images/logo-mocha.png';
-
-const { publicRuntimeConfig } = getConfig();
 
 function SupportLink() {
   const supportUrl = publicRuntimeConfig?.supportUrl as string | undefined;

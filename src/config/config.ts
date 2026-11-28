@@ -1,8 +1,5 @@
-import getConfig from 'next/config';
-
+import { publicRuntimeConfig } from '@/config/runtime';
 import type { FooterInformation, FooterInformationItem } from '@/types/Footer';
-
-const { publicRuntimeConfig } = getConfig();
 
 const productItems: FooterInformationItem[] = [
   { title: 'Solutions', href: '/solutions' },

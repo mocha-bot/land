@@ -1,10 +1,8 @@
 import { Box, Flex, Image, Text } from '@chakra-ui/react';
-import getConfig from 'next/config';
 
 import { AnimateOnView } from '@/components/AnimateOnView/AnimateOnView';
+import { publicRuntimeConfig } from '@/config/runtime';
 import Button from '@/uikit/Button';
-
-const { publicRuntimeConfig } = getConfig();
 
 export function Invitation() {
   return (
@@ -53,7 +51,8 @@ export function Invitation() {
                 base: '20px',
                 md: '25px',
               }}>
-              Invite Mocha to your server and start bridging communities in minutes. Free to get started.
+              Invite Mocha to your server and start bridging communities in
+              minutes. Free to get started.
             </Text>
           </Box>
           <Flex gap={4} flexWrap='wrap'>

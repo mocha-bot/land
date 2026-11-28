@@ -1,8 +1,8 @@
 import { Box, Flex, SimpleGrid, Text } from '@chakra-ui/react';
-import getConfig from 'next/config';
 import NextLink from 'next/link';
 
 import { AnimateOnView } from '@/components/AnimateOnView/AnimateOnView';
+import { publicRuntimeConfig } from '@/config/runtime';
 import Button from '@/uikit/Button';
 import { Container } from '@/uikit/Container';
 import { Layout } from '@/uikit/Layout';
@@ -10,8 +10,6 @@ import { Layout } from '@/uikit/Layout';
 import type { Solution } from './data';
 import { getRelatedSolutions } from './data';
 import { SolutionCard } from './SolutionCard';
-
-const { publicRuntimeConfig } = getConfig();
 
 type FeatureRowProps = {
   title: string;

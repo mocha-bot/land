@@ -1,9 +1,7 @@
-import getConfig from 'next/config';
 import { z } from 'zod';
 
+import { publicRuntimeConfig } from '@/config/runtime';
 import { axios } from '@/lib/axios';
-
-const { publicRuntimeConfig } = getConfig();
 
 export const AnalyticSchema = z.object({
   data: z.object({

@@ -1,13 +1,10 @@
-import getConfig from 'next/config';
-
+import { publicRuntimeConfig } from '@/config/runtime';
 import { axios } from '@/lib/axios';
 
 import type { ApiMetadata } from '../api/apiEntity';
 
 import type { Tag } from './tagEntity';
 import { ApiTagSchema } from './tagEntity';
-
-const { publicRuntimeConfig } = getConfig();
 
 export type GetTagsRequest = {
   page?: number;

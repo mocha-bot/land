@@ -9,16 +9,14 @@ import {
   VStack,
 } from '@chakra-ui/react';
 import { motion } from 'framer-motion';
-import getConfig from 'next/config';
 import dynamic from 'next/dynamic';
 import { SiDiscord, SiGithub, SiProducthunt } from 'react-icons/si';
 
 import { AnimateOnView } from '@/components/AnimateOnView/AnimateOnView';
+import { publicRuntimeConfig } from '@/config/runtime';
 import Button from '@/uikit/Button';
 
 const HeroVisual = dynamic(() => import('./HeroVisual'), { ssr: false });
-
-const { publicRuntimeConfig } = getConfig();
 
 const socials = [
   {
