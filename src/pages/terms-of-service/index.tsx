@@ -31,7 +31,7 @@ function TermsOfService() {
       </Head>
       <Container maxW='3xl'>
         <VStack spacing={2} alignItems='flex-start'>
-          <Heading>Terms of Service for Mocha</Heading>
+          <Heading as='h1'>Terms of Service for Mocha</Heading>
           <Text>Last updated: June 2026</Text>
           <Text>
             These Terms of Service (&quot;Terms&quot;) govern your access to and

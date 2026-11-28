@@ -22,6 +22,15 @@ import {
 } from '@/modules/solutions/data';
 import { SolutionDetailContainer } from '@/modules/solutions/SolutionDetailContainer';
 
+// Search results show about 155 characters; cut at a word so it reads cleanly.
+function clipDescription(text: string, max = 155): string {
+  if (text.length <= max) {
+    return text;
+  }
+  const cut = text.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+}
+
 type Props = {
   solution: Solution;
   locale?: string;
@@ -30,8 +39,8 @@ type Props = {
 export default function SolutionDetailPage({ solution, locale }: Props) {
   const path = `/solutions/${solution.slug}`;
   const canonical = buildCanonical(path, locale);
-  const title = `${solution.title} on Discord - Mocha Bot`;
-  const { description } = solution;
+  const title = `${solution.title} on Discord`;
+  const description = clipDescription(solution.description);
 
   return (
     <>

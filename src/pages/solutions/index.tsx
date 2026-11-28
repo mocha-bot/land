@@ -17,7 +17,7 @@ type Props = {
   locale?: string;
 };
 
-const TITLE = 'How Communities Use Mocha Bot';
+const TITLE = 'How Communities Use Mocha';
 const DESCRIPTION =
   'See how gaming groups, study circles, open source teams, and creator networks use Mocha to bring their Discord servers together.';
 

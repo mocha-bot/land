@@ -126,6 +126,7 @@ export function RoomDetailContainer(props: Props) {
                   />
                   <Flex flexDir='column' gap={1} justifyContent='center'>
                     <Text
+                      as='h1'
                       fontWeight={600}
                       fontSize={{
                         base: '20px',

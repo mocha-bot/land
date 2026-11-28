@@ -4,7 +4,6 @@ import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslation
 import { generateNextSeo } from 'next-seo/pages';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
 
 import { NotFoundUI } from '@/components/ErrorPages/NotFoundUI';
 import { ServerErrorUI } from '@/components/ErrorPages/ServerErrorUI';
@@ -19,25 +18,27 @@ import { RoomDetailContainer } from '@/modules/room/detail/RoomDetailContainer';
 import { RoomDetailSkeleton } from '@/modules/room/RoomDetailSkeleton';
 import type { Room } from '@/modules/room/roomEntity';
 import { useSearchRoomQuery } from '@/modules/room/roomHook';
+import { searchRoom } from '@/modules/room/roomService';
 
-export default function Index() {
+type RoomPageProps = {
+  // Rendered on the server so crawlers get the real page; null only when the
+  // API was unreachable at render time, in which case the browser fetches it.
+  room: Room | null;
+};
+
+export default function Index({ room: serverRoom }: RoomPageProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const { slug } = router.query;
-  const [room, setRoom] = useState<Room | null>(null);
 
   const { data, isLoading, error } = useSearchRoomQuery(
     { slug: slug as string, bypassCf: false },
-    { enabled: !!slug },
+    { enabled: !!slug && !serverRoom },
   );
 
-  useEffect(() => {
-    if (data?.rooms && data.rooms.length > 0) {
-      setRoom(data.rooms[0]);
-    }
-  }, [data]);
+  const room = serverRoom ?? data?.rooms?.[0] ?? null;
 
-  if (isLoading) {
+  if (!room && isLoading) {
     return (
       <>
         <Head>
@@ -53,7 +54,7 @@ export default function Index() {
   }
 
   // Handle errors
-  if (error) {
+  if (!room && error) {
     type ApiError = {
       response?: { status: number };
       status?: number;
@@ -113,7 +114,7 @@ export default function Index() {
   }
 
   // Handle case where data is loaded but no room found
-  if (!room || (data && data.rooms.length === 0)) {
+  if (!room) {
     return (
       <>
         <Head>
@@ -169,13 +170,34 @@ export default function Index() {
   );
 }
 
-export async function getStaticProps({ locale }: GetStaticPropsContext) {
+export async function getStaticProps({
+  locale,
+  params,
+}: GetStaticPropsContext) {
   await i18n?.reloadResources();
 
+  const slug = typeof params?.slug === 'string' ? params.slug : '';
+  const translations = locale
+    ? await serverSideTranslations(locale, ['common'])
+    : {};
+
+  let room: Room | null = null;
+  try {
+    const result = await searchRoom({ slug, limit: 1 });
+    room = result.rooms.find((r) => r.slug === slug) ?? null;
+  } catch {
+    // API unreachable: serve the client-side loader and retry soon.
+    return { props: { ...translations, room: null }, revalidate: 30 };
+  }
+
+  if (!room) {
+    return { notFound: true, revalidate: 60 };
+  }
+
   return {
-    props: {
-      ...(locale ? await serverSideTranslations(locale, ['common']) : {}),
-    },
+    // JSON round-trip drops undefined fields, which Next cannot serialize.
+    props: { ...translations, room: JSON.parse(JSON.stringify(room)) },
+    revalidate: 300,
   };
 }
 

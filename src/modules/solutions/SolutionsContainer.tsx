@@ -33,6 +33,7 @@ export function SolutionsContainer() {
                 Solutions
               </Text>
               <Text
+                as='h1'
                 fontSize={{ base: '36px', md: '56px' }}
                 lineHeight={{ base: '40px', md: '60px' }}
                 fontWeight='medium'>

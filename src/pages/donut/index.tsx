@@ -104,9 +104,9 @@ function Donut() {
     <>
       <Head>
         {generateNextSeo({
-          title: 'Donut - Automatically Match Discord Members for 1-on-1 Calls',
+          title: 'Donut: Match Discord Members for 1-on-1 Chats',
           description:
-            'Donut pairs your Discord members into small groups for conversations, mentorship, or icebreakers. Set up a wave, register members, and Mocha handles the rest.',
+            'Donut pairs your Discord members for conversations, mentorship, or icebreakers. Set up a wave, register members, and Mocha handles the rest.',
           canonical,
           languageAlternates: buildLanguageAlternates('/donut'),
           openGraph: {

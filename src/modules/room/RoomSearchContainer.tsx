@@ -157,6 +157,7 @@ export function RoomSearchContainer() {
           </HStack>
         </NextLink>
         <Heading
+          as='h1'
           mt={{ base: 4, md: 6 }}
           fontSize={{ base: '40px', md: '64px' }}
           fontWeight={500}>

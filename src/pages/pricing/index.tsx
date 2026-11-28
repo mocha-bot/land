@@ -525,9 +525,9 @@ function Pricing() {
     <>
       <Head>
         {generateNextSeo({
-          title: 'Mocha Bot Pricing - Free Plan Available',
+          title: 'Pricing and Plans: Free to Start',
           description:
-            'Mocha is free to use. Paid plans unlock private rooms, invite links, unlimited server slots, and member matchmaking. See what each plan includes and upgrade anytime.',
+            'Mocha is free to use. Paid plans unlock private rooms, invite links, unlimited server slots, and member matchmaking. Upgrade anytime.',
           canonical,
           languageAlternates: buildLanguageAlternates('/pricing'),
           openGraph: {

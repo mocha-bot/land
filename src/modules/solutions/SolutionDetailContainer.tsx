@@ -151,6 +151,7 @@ export function SolutionDetailContainer({
                   Solutions
                 </Text>
                 <Text
+                  as='h1'
                   fontSize={{ base: '36px', md: '52px' }}
                   lineHeight={{ base: '40px', md: '56px' }}
                   fontWeight='medium'>

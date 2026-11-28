@@ -31,7 +31,7 @@ function Eula() {
       </Head>
       <Container maxW='3xl'>
         <VStack spacing={2} alignItems='flex-start'>
-          <Heading>End User License Agreement (EULA) for Mocha</Heading>
+          <Heading as='h1'>End User License Agreement (EULA) for Mocha</Heading>
           <Text>Last updated: June 2026</Text>
           <Text>
             This End User License Agreement (&quot;Agreement&quot;) is a legal

@@ -31,7 +31,7 @@ function RefundPolicy() {
       </Head>
       <Container maxW='3xl'>
         <VStack spacing={2} alignItems='flex-start'>
-          <Heading>Refund Policy for Mocha</Heading>
+          <Heading as='h1'>Refund Policy for Mocha</Heading>
           <Text>Last updated: June 2026</Text>
           <Text>
             All purchases of Mocha premium plans are processed through Whop

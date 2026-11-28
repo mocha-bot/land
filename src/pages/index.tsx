@@ -34,9 +34,9 @@ function Index({ locale }: IndexProps) {
     <>
       <Head>
         {generateNextSeo({
-          title: 'Mocha - Discord Bot to Connect Multiple Servers',
+          title: 'Connect Discord Servers with Cross-Server Chat',
           description:
-            'Link your Discord servers together so members can chat across communities. Mocha bridges any server with shared rooms, automatic webhooks, and no coding needed.',
+            'Link your Discord servers so members chat across communities. Mocha bridges any server with shared rooms and automatic webhooks. No coding needed.',
           canonical,
           languageAlternates: buildLanguageAlternates('/'),
           openGraph: {

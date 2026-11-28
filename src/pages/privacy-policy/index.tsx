@@ -31,7 +31,7 @@ function PrivacyPolicy() {
       </Head>
       <Container maxW='3xl'>
         <VStack spacing={2} alignItems='flex-start'>
-          <Heading>Privacy Policy for Mocha</Heading>
+          <Heading as='h1'>Privacy Policy for Mocha</Heading>
           <Text>Last updated: June 2026</Text>
           <Text>
             This Privacy Policy explains how Mocha (&quot;we&quot;,
