@@ -1,7 +1,10 @@
-import { Box, Flex, SimpleGrid, Text } from '@chakra-ui/react';
+import { Box, Flex, Icon, SimpleGrid, Text } from '@chakra-ui/react';
 import { motion } from 'framer-motion';
+import { FiInfo } from 'react-icons/fi';
 
 import { AnimateOnView, StaggerContainer, staggerItem } from '@/components/AnimateOnView/AnimateOnView';
+
+import { SectionHeading } from './SectionHeading';
 
 type StepProps = {
   step: number;
@@ -24,18 +27,6 @@ function Step({ step, title, description, command, commandLabel, tip }: StepProp
       position='relative'
       overflow='hidden'
       h='full'>
-      <Text
-        position='absolute'
-        top={-4}
-        right={4}
-        fontSize='9xl'
-        fontWeight='bold'
-        color='rgba(255, 255, 255, 0.04)'
-        lineHeight='none'
-        userSelect='none'>
-        {step}
-      </Text>
-
       <Box
         w={8}
         h={8}
@@ -51,16 +42,22 @@ function Step({ step, title, description, command, commandLabel, tip }: StepProp
         </Text>
       </Box>
 
-      <Text color='white' fontSize='xl' fontWeight='semibold'>
+      <Text
+        as='h3'
+        color='white'
+        fontSize='xl'
+        fontWeight='semibold'
+        lineHeight={1.3}
+        letterSpacing='-0.01em'>
         {title}
       </Text>
 
-      <Text color='whiteAlpha.700' fontSize='sm' lineHeight='tall' flex={1}>
+      <Text color='whiteAlpha.800' fontSize='sm' lineHeight={1.65} flex={1}>
         {description}
       </Text>
 
       <Flex flexDirection='column' gap={1}>
-        <Text color='whiteAlpha.400' fontSize='xs' textTransform='uppercase' letterSpacing='wider'>
+        <Text textStyle='label' color='whiteAlpha.700'>
           {commandLabel}
         </Text>
         <Box
@@ -71,9 +68,11 @@ function Step({ step, title, description, command, commandLabel, tip }: StepProp
           borderRadius='md'
           backgroundColor='rgba(255, 255, 255, 0.06)'
           border='1px solid rgba(255, 255, 255, 0.08)'
-          color='whiteAlpha.800'
-          fontSize='sm'
-          w='full'>
+          color='yellow.100'
+          fontFamily='mono'
+          fontSize='xs'
+          w='full'
+          overflowWrap='anywhere'>
           {command}
         </Box>
       </Flex>
@@ -86,10 +85,8 @@ function Step({ step, title, description, command, commandLabel, tip }: StepProp
           backgroundColor='rgba(255, 255, 255, 0.03)'
           border='1px solid rgba(255, 255, 255, 0.06)'
           alignItems='flex-start'>
-          <Text color='yellow.400' fontSize='xs' flexShrink={0}>
-            ✦
-          </Text>
-          <Text color='whiteAlpha.500' fontSize='xs' lineHeight='tall'>
+          <Icon as={FiInfo} color='yellow.300' boxSize={3.5} mt='2px' flexShrink={0} />
+          <Text color='whiteAlpha.700' fontSize='xs' lineHeight={1.6}>
             {tip}
           </Text>
         </Flex>
@@ -104,7 +101,7 @@ const steps: StepProps[] = [
     title: 'Invite Mocha to your server',
     description:
       'Add the Mocha bot to your Discord server from the dashboard. You only need to do this once per server — Mocha is now ready to manage rooms in any channel you choose.',
-    commandLabel: 'then in Discord',
+    commandLabel: 'In Discord',
     command: '/room create',
     tip: 'The creator of a room becomes its owner and can manage settings, members, and permissions.',
   },
@@ -113,7 +110,7 @@ const steps: StepProps[] = [
     title: 'Discover rooms to join',
     description:
       'Browse public rooms on mocha-bot.xyz/search. Each room page shows its name, description, rating, and how many servers have already joined. When you find one you like, click "Join Room" to get the room ID.',
-    commandLabel: 'room page url',
+    commandLabel: 'Room page',
     command: 'mocha-bot.xyz/room/<slug>',
     tip: 'The room ID looks like rm_xxxxxx. Copy it directly from the Join Room modal — you will need it in the next step.',
   },
@@ -122,7 +119,7 @@ const steps: StepProps[] = [
     title: 'Link a channel to the room',
     description:
       'Go to your Discord server, pick the channel you want to bridge, and run the join command with the room ID you copied. Mocha links that channel to the room instantly — no approval needed.',
-    commandLabel: 'in your discord channel',
+    commandLabel: 'Your channel',
     command: '/room join <room_id>',
     tip: 'Each channel joins independently. One server can connect different channels to different rooms at the same time.',
   },
@@ -131,7 +128,7 @@ const steps: StepProps[] = [
     title: 'Chat across every server',
     description:
       'Once joined, messages sent in that channel appear in every other server connected to the same room — in real time. No bots to ping, no relay delays. Just type and your words reach the whole room.',
-    commandLabel: 'just start typing',
+    commandLabel: 'Then type',
     command: '# messages sync in real time',
     tip: 'Room owners can restrict @mentions and set message filters to keep the cross-server chat clean.',
   },
@@ -146,23 +143,13 @@ export function HowItWorks() {
       py={{ base: 10, md: 24 }}
       color='white'>
       <AnimateOnView>
-        <Flex flexDirection='column' gap={3}>
-          <Text fontWeight='semibold' fontSize={{ base: '16px', md: '20px' }}>
-            How it works
-          </Text>
-          <Text
-            fontSize={{ base: '28px', md: '48px' }}
-            lineHeight={{ base: '32px', md: '52px' }}
-            maxW='2xl'>
-            From zero to cross-server chat in four steps
-          </Text>
-          <Text color='whiteAlpha.600' fontSize='sm' maxW='xl' lineHeight='tall'>
-            Mocha works at the channel level — one channel joins one room. Any server, any channel, any room.
-          </Text>
-        </Flex>
+        <SectionHeading
+          title='From zero to cross-server chat in four steps'
+          description='Mocha works at the channel level — one channel joins one room. Any server, any channel, any room.'
+        />
       </AnimateOnView>
       <StaggerContainer>
-        <SimpleGrid columns={[1, null, 2, 4]} gap={6}>
+        <SimpleGrid columns={[1, null, 2, null, 4]} gap={6}>
           {steps.map((s) => (
             <motion.div key={s.step} variants={staggerItem}>
               <Step {...s} />

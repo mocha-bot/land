@@ -1,7 +1,10 @@
-import { Box, Flex, SimpleGrid, Text, useBreakpointValue } from '@chakra-ui/react';
+import { Box, Flex, Icon, SimpleGrid, Text, useBreakpointValue } from '@chakra-ui/react';
+import { motion } from 'framer-motion';
+import { FiCheck, FiX } from 'react-icons/fi';
 
 import { AnimateOnView, StaggerContainer, staggerItem } from '@/components/AnimateOnView/AnimateOnView';
-import { motion } from 'framer-motion';
+
+import { SectionHeading } from './SectionHeading';
 
 type CellValue = true | false | string;
 
@@ -49,20 +52,16 @@ const columns: Column[] = [
 function CellDisplay({ value, highlight }: { value: CellValue; highlight?: boolean }) {
   if (value === true) {
     return (
-      <Text color={highlight ? 'yellow.300' : 'green.400'} fontWeight='bold' fontSize='lg'>
-        ✓
-      </Text>
+      <Icon as={FiCheck} aria-label='Yes' color={highlight ? 'yellow.300' : 'green.300'} boxSize={5} strokeWidth={2.5} />
     );
   }
   if (value === false) {
     return (
-      <Text color='whiteAlpha.300' fontWeight='bold' fontSize='lg'>
-        ✗
-      </Text>
+      <Icon as={FiX} aria-label='No' color='whiteAlpha.500' boxSize={5} strokeWidth={2} />
     );
   }
   return (
-    <Text color={highlight ? 'yellow.200' : 'whiteAlpha.600'} fontSize='sm' fontWeight={highlight ? 'semibold' : 'normal'}>
+    <Text color={highlight ? 'yellow.200' : 'whiteAlpha.800'} fontSize='sm' fontWeight={highlight ? 'semibold' : 'normal'}>
       {value}
     </Text>
   );
@@ -100,7 +99,7 @@ function OptionCard({ col }: { col: Column }) {
           fontSize='md'>
           {col.label}
         </Text>
-        <Text color='whiteAlpha.500' fontSize='xs' mt={0.5}>
+        <Text color='whiteAlpha.700' fontSize='xs' mt={0.5}>
           {col.sublabel}
         </Text>
       </Box>
@@ -118,7 +117,7 @@ function OptionCard({ col }: { col: Column }) {
             return even ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.15)';
           })()}
           borderTop='1px solid rgba(255,255,255,0.05)'>
-          <Text color='whiteAlpha.700' fontSize='xs' maxW='60%' lineHeight='short'>
+          <Text color='whiteAlpha.800' fontSize='sm' maxW='60%' lineHeight='short'>
             {feature}
           </Text>
           <CellDisplay value={col.values[i]} highlight={col.highlight} />
@@ -155,14 +154,12 @@ function DesktopTable() {
               />
             )}
             <Text
-              color={col.highlight ? 'yellow.300' : 'whiteAlpha.600'}
-              fontSize='xs'
+              color={col.highlight ? 'yellow.300' : 'white'}
               fontWeight='bold'
-              textTransform='uppercase'
-              letterSpacing='wider'>
+              fontSize='md'>
               {col.label}
             </Text>
-            <Text color='whiteAlpha.400' fontSize='xs' mt={1}>
+            <Text color='whiteAlpha.600' fontSize='xs' mt={1}>
               {col.sublabel}
             </Text>
           </Box>
@@ -177,7 +174,7 @@ function DesktopTable() {
           backgroundColor={i % 2 === 0 ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.15)'}
           borderBottom={i < features.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none'}>
           <Box px={6} py={4}>
-            <Text color='whiteAlpha.800' fontSize='sm'>{feature}</Text>
+            <Text color='whiteAlpha.900' fontSize='sm'>{feature}</Text>
           </Box>
           {columns.map((col) => (
             <Box
@@ -208,20 +205,10 @@ export function ComparisonTable() {
         gap={10}
         py={{ base: 10, md: 24 }}
         color='white'>
-        <Flex flexDirection='column' gap={3}>
-          <Text fontWeight='semibold' fontSize={{ base: '16px', md: '20px' }}>
-            Why Mocha
-          </Text>
-          <Text
-            fontSize={{ base: '28px', md: '48px' }}
-            lineHeight={{ base: '32px', md: '52px' }}
-            maxW='2xl'>
-            The fastest path to cross-server chat
-          </Text>
-          <Text color='whiteAlpha.600' fontSize='sm' maxW='xl' lineHeight='tall'>
-            Compared to alternatives, Mocha gives your community cross-server messaging in minutes — no dev work, no coordination overhead.
-          </Text>
-        </Flex>
+        <SectionHeading
+          title='The fastest path to cross-server chat'
+          description='Compared to alternatives, Mocha gives your community cross-server messaging in minutes — no dev work, no coordination overhead.'
+        />
 
         {isMobile ? (
           <StaggerContainer staggerDelay={0.1}>

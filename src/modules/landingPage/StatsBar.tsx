@@ -1,4 +1,4 @@
-import { Box, Flex, Skeleton, Text } from '@chakra-ui/react';
+import { Box, Flex, Grid, Skeleton, Text } from '@chakra-ui/react';
 import { animate, motion, useInView, useMotionValue } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 
@@ -43,8 +43,8 @@ function AnimatedNumber({
       fontWeight='bold'
       letterSpacing='tight'
       lineHeight={1}
-      bgGradient='linear(to-br, yellow.200, white)'
-      bgClip='text'>
+      color='white'
+      sx={{ fontVariantNumeric: 'tabular-nums' }}>
       {display}
       {suffix}
     </Text>
@@ -65,7 +65,7 @@ function StatItem({
         alignItems='center'
         gap={3}
         flex={1}
-        px={{ base: 2, md: 6 }}
+        px={2}
         py={2}
         position='relative'>
         {stat.loading && (
@@ -98,17 +98,17 @@ function StatItem({
             fontWeight='bold'
             letterSpacing='tight'
             lineHeight={1}
-            bgGradient='linear(to-br, yellow.200, white)'
-            bgClip='text'>
+            color='yellow.200'>
             {stat.displayValue}
           </Text>
         )}
 
         <Text
-          color='whiteAlpha.400'
-          fontSize='xs'
-          textTransform='uppercase'
-          letterSpacing='wider'
+          textStyle='label'
+          color='whiteAlpha.800'
+          whiteSpace={{ base: 'normal', md: 'nowrap' }}
+          // trailing tracking shifts centered text left; balance it
+          pl='0.625em'
           textAlign='center'
           lineHeight='short'>
           {stat.label}
@@ -131,6 +131,7 @@ function StatItem({
 
       {showDivider && (
         <Box
+          display={{ base: 'none', md: 'block' }}
           w='1px'
           alignSelf='stretch'
           my={2}
@@ -226,7 +227,10 @@ export function StatsBar() {
           pointerEvents='none'
         />
 
-        <Flex w='full' align='stretch'>
+        <Grid
+          w='full'
+          templateColumns={{ base: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' }}
+          rowGap={8}>
           {stats.map((stat, i) => (
             <StatItem
               key={stat.label}
@@ -234,7 +238,7 @@ export function StatsBar() {
               showDivider={i < stats.length - 1}
             />
           ))}
-        </Flex>
+        </Grid>
       </Flex>
     </MotionBox>
   );

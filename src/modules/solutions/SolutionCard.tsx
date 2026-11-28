@@ -35,7 +35,7 @@ export function SolutionCard({
           {solution.title}
         </Text>
         <Text
-          color='whiteAlpha.500'
+          color='whiteAlpha.600'
           fontSize='xs'
           lineHeight='tall'
           noOfLines={1}>
@@ -68,7 +68,7 @@ export function SolutionCard({
           {solution.title}
         </Text>
         <Text
-          color='whiteAlpha.500'
+          color='whiteAlpha.600'
           fontSize='xs'
           fontWeight='medium'
           textTransform='uppercase'
@@ -76,7 +76,7 @@ export function SolutionCard({
           {solution.tagline}
         </Text>
       </Box>
-      <Text color='whiteAlpha.600' fontSize='sm' lineHeight='tall' flex={1}>
+      <Text color='whiteAlpha.800' fontSize='sm' lineHeight={1.65} flex={1}>
         {solution.description}
       </Text>
       <Text color='yellow.300' fontSize='sm' fontWeight='medium'>

@@ -12,6 +12,7 @@ import {
 import { AnimateOnView } from '@/components/AnimateOnView/AnimateOnView';
 
 import { FAQ_ITEMS } from './faqData';
+import { SectionHeading } from './SectionHeading';
 
 const faqs = FAQ_ITEMS;
 
@@ -24,17 +25,7 @@ export function FAQ() {
       py={{ base: 10, md: 24 }}
       color='white'>
       <AnimateOnView>
-        <Flex flexDirection='column' gap={3}>
-          <Text fontWeight='semibold' fontSize={{ base: '16px', md: '20px' }}>
-            FAQ
-          </Text>
-          <Text
-            fontSize={{ base: '28px', md: '48px' }}
-            lineHeight={{ base: '32px', md: '52px' }}
-            maxW='2xl'>
-            Questions we get asked a lot
-          </Text>
-        </Flex>
+        <SectionHeading title='Questions we get asked a lot' />
       </AnimateOnView>
       <AnimateOnView delay={0.15}>
         <Accordion allowMultiple>

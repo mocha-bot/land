@@ -1,10 +1,12 @@
-import { Box, Flex, SimpleGrid, Text } from '@chakra-ui/react';
+import { Box, Flex, SimpleGrid } from '@chakra-ui/react';
 import { motion } from 'framer-motion';
 import NextLink from 'next/link';
 
 import { AnimateOnView, StaggerContainer, staggerItem } from '@/components/AnimateOnView/AnimateOnView';
 import { solutions } from '@/modules/solutions/data';
 import { SolutionCard } from '@/modules/solutions/SolutionCard';
+
+import { SectionHeading } from './SectionHeading';
 
 export function UseCases() {
   return (
@@ -15,31 +17,24 @@ export function UseCases() {
       py={{ base: 10, md: 24 }}
       color='white'>
       <AnimateOnView>
-        <Flex flexDirection='column' gap={3}>
-          <Flex alignItems='center' justifyContent='space-between'>
-            <Text fontWeight='semibold' fontSize={{ base: '16px', md: '20px' }}>
-              Who uses Mocha
-            </Text>
+        <SectionHeading
+          title='Any community that outgrows one server'
+          description='If your people are scattered across servers, Mocha brings the conversation together without forcing anyone to move.'
+          action={
             <Box
               as={NextLink}
               href='/solutions'
-              color='white'
+              color='whiteAlpha.900'
               fontSize='sm'
-              fontWeight='light'
-              _hover={{ textDecoration: 'underline' }}>
-              View all
+              fontWeight='medium'
+              textDecoration='underline'
+              textUnderlineOffset='4px'
+              textDecorationColor='whiteAlpha.400'
+              _hover={{ textDecorationColor: 'white' }}>
+              View all use cases
             </Box>
-          </Flex>
-          <Text
-            fontSize={{ base: '28px', md: '48px' }}
-            lineHeight={{ base: '32px', md: '52px' }}
-            maxW='2xl'>
-            Any community that outgrows one server
-          </Text>
-          <Text color='whiteAlpha.600' fontSize='sm' maxW='xl' lineHeight='tall'>
-            If your people are scattered across servers, Mocha brings the conversation together without forcing anyone to move.
-          </Text>
-        </Flex>
+          }
+        />
       </AnimateOnView>
       <StaggerContainer staggerDelay={0.08}>
         <SimpleGrid columns={[1, null, 2, 3]} gap={6}>
