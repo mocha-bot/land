@@ -46,6 +46,9 @@
       rgba(255, 255, 255, 0.9) 0%,
       transparent 100%
     );
+  /* Tile the field so star density stays even however tall the page is. */
+  background-size: 460px 460px;
+  background-repeat: repeat;
   opacity: 0.55;
   animation-delay: 0s;
 }
@@ -74,6 +77,9 @@
     radial-gradient(1px 1px at 20% 15%, #fff 0%, transparent 100%),
     radial-gradient(1px 1px at 70% 38%, #fff 0%, transparent 100%),
     radial-gradient(1px 1px at 90% 28%, #fff 0%, transparent 100%);
+  background-size: 730px 730px;
+  background-repeat: repeat;
+  background-position: 190px 120px;
   opacity: 0.35;
   animation-delay: 4s;
 }
@@ -137,43 +143,62 @@
 }
 
 .flareTopLeft {
-  top: -15%;
-  left: -10%;
-  width: 55%;
-  height: 55%;
+  /* Hero glow, sized in px so it stays a soft halo instead of a page-tall band */
+  top: -260px;
+  left: -280px;
+  width: 980px;
+  height: 820px;
   background: radial-gradient(
     ellipse at center,
-    rgba(2, 173, 255, 0.3) 0%,
-    rgba(11, 52, 71, 0.15) 50%,
-    transparent 75%
+    rgba(2, 173, 255, 0.26) 0%,
+    rgba(11, 52, 71, 0.14) 45%,
+    transparent 70%
   );
   animation: driftA 14s ease-in-out infinite alternate;
 }
 
 .flareTopRight {
-  top: 5%;
-  right: -15%;
-  width: 50%;
-  height: 50%;
+  /* Behind the hero card and chat demo */
+  top: 420px;
+  right: -340px;
+  width: 900px;
+  height: 760px;
   background: radial-gradient(
     ellipse at center,
-    rgba(143, 194, 225, 0.2) 0%,
-    rgba(2, 173, 255, 0.08) 50%,
-    transparent 75%
+    rgba(143, 194, 225, 0.16) 0%,
+    rgba(2, 173, 255, 0.07) 45%,
+    transparent 70%
   );
   animation: driftB 17s ease-in-out infinite alternate;
 }
 
-.flareBottomCenter {
-  bottom: -10%;
-  left: 25%;
-  width: 50%;
-  height: 40%;
+.flareMid {
+  /* Keeps the long middle of the page from going flat black */
+  top: 42%;
+  left: -320px;
+  width: 860px;
+  height: 860px;
   background: radial-gradient(
     ellipse at center,
-    rgba(253, 184, 51, 0.15) 0%,
-    rgba(2, 173, 255, 0.05) 50%,
-    transparent 75%
+    rgba(2, 173, 255, 0.1) 0%,
+    rgba(11, 52, 71, 0.06) 45%,
+    transparent 70%
+  );
+  animation: driftB 20s ease-in-out infinite alternate;
+}
+
+.flareBottomCenter {
+  /* Warm glow behind the closing call to action */
+  bottom: 120px;
+  left: 50%;
+  width: 1100px;
+  height: 760px;
+  margin-left: -550px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(253, 184, 51, 0.13) 0%,
+    rgba(2, 173, 255, 0.05) 45%,
+    transparent 70%
   );
   animation: driftA 20s ease-in-out infinite alternate;
   animation-delay: 2s;
@@ -210,8 +235,8 @@
 
 /* Large ringed gas giant — top-right corner */
 .planetLarge {
-  top: 6%;
-  right: -6%;
+  top: 400px;
+  right: -70px;
   width: 220px;
   height: 220px;
   background: radial-gradient(
@@ -260,8 +285,8 @@
 
 /* Small warm planet — bottom-left */
 .planetSmall {
-  bottom: 12%;
-  left: -3%;
+  bottom: 640px;
+  left: -40px;
   width: 110px;
   height: 110px;
   background: radial-gradient(
@@ -292,8 +317,8 @@
 
 /* Tiny distant planet — mid-left */
 .planetTiny {
-  top: 42%;
-  left: 4%;
+  top: 1460px;
+  left: 3%;
   width: 44px;
   height: 44px;
   background: radial-gradient(
@@ -327,6 +352,54 @@
   }
 }
 
+/* ── Small screens ──────────────────────────────────────── */
+@media (max-width: 767px) {
+  .flareTopLeft {
+    top: -160px;
+    left: -220px;
+    width: 620px;
+    height: 620px;
+  }
+
+  .flareTopRight,
+  .flareMid {
+    width: 560px;
+    height: 560px;
+  }
+
+  .flareBottomCenter {
+    width: 640px;
+    height: 560px;
+    margin-left: -320px;
+  }
+
+  .planetLarge {
+    top: 640px;
+    right: -110px;
+    width: 160px;
+    height: 160px;
+  }
+
+  .planetLarge::before {
+    width: 230px;
+    height: 58px;
+    margin-top: -29px;
+    margin-left: -115px;
+    border-width: 7px;
+  }
+
+  .planetSmall {
+    bottom: 560px;
+    left: -60px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .planetTiny {
+    display: none;
+  }
+}
+
 /* ── Respect reduced-motion preference ──────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .bg::before,
@@ -336,6 +409,7 @@
   .flareTopLeft,
   .flareTopRight,
   .flareBottomCenter,
+  .flareMid,
   .planet,
   .planetLarge,
   .planetSmall,

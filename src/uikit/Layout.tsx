@@ -114,6 +114,7 @@ export function Layout({ children, containerProps }: LayoutProps) {
       {/* Flares */}
       <div className={`${styles.flare} ${styles.flareTopLeft}`} />
       <div className={`${styles.flare} ${styles.flareTopRight}`} />
+      <div className={`${styles.flare} ${styles.flareMid}`} />
       <div className={`${styles.flare} ${styles.flareBottomCenter}`} />
 
       {/* Individual sparkles */}
