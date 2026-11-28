@@ -36,12 +36,30 @@ type Phase =
   | 'pause';
 
 const SERVERS = [
-  { id: 'pixel-art', name: 'Pixel Art', initials: 'PA', color: 'linear-gradient(135deg, #a0c4ff, #4a80c4)' },
-  { id: 'game-jam', name: 'Game Jam', initials: 'GJ', color: 'linear-gradient(135deg, #b5ead7, #3a7a5a)' },
-  { id: 'indie-devs', name: 'Indie Devs', initials: 'ID', color: 'linear-gradient(135deg, #ffd6a5, #b87840)' },
+  {
+    id: 'pixel-art',
+    name: 'Pixel Art',
+    initials: 'PA',
+    color: 'linear-gradient(135deg, #a0c4ff, #4a80c4)',
+  },
+  {
+    id: 'game-jam',
+    name: 'Game Jam',
+    initials: 'GJ',
+    color: 'linear-gradient(135deg, #b5ead7, #3a7a5a)',
+  },
+  {
+    id: 'indie-devs',
+    name: 'Indie Devs',
+    initials: 'ID',
+    color: 'linear-gradient(135deg, #ffd6a5, #b87840)',
+  },
 ];
 
-const CHANNELS_BY_SERVER: Record<string, { id: string; name: string; bridged: boolean }[]> = {
+const CHANNELS_BY_SERVER: Record<
+  string,
+  { id: string; name: string; bridged: boolean }[]
+> = {
   'pixel-art': [
     { id: 'pa-general', name: 'general', bridged: false },
     { id: 'pa-lnc', name: 'late-night-coffee', bridged: true },
@@ -66,9 +84,33 @@ const ACTIVE_CHANNEL_ID: Record<string, string> = {
 };
 
 const SEED_MESSAGES: Message[] = [
-  { id: 1, initial: 'A', name: 'amir', from: 'pixel art', time: '2:18', body: 'anyone got a recommendation for an aseprite tablet workflow?', avatarBg: 'linear-gradient(135deg, #a0c4ff, #4a80c4)' },
-  { id: 2, initial: 'L', name: 'leo', from: 'game jam', time: '2:19', body: 'try recalibrating in driver settings — happens every os update', avatarBg: 'linear-gradient(135deg, #b5ead7, #3a7a5a)' },
-  { id: 3, initial: 'M', name: 'moss', from: 'indie devs', time: '2:21', body: 'thanks both ☕ adding to the room wiki', avatarBg: 'linear-gradient(135deg, #ffd6a5, #b87840)' },
+  {
+    id: 1,
+    initial: 'A',
+    name: 'amir',
+    from: 'pixel art',
+    time: '2:18',
+    body: 'anyone got a recommendation for an aseprite tablet workflow?',
+    avatarBg: 'linear-gradient(135deg, #a0c4ff, #4a80c4)',
+  },
+  {
+    id: 2,
+    initial: 'L',
+    name: 'leo',
+    from: 'game jam',
+    time: '2:19',
+    body: 'try recalibrating in driver settings, it happens every os update',
+    avatarBg: 'linear-gradient(135deg, #b5ead7, #3a7a5a)',
+  },
+  {
+    id: 3,
+    initial: 'M',
+    name: 'moss',
+    from: 'indie devs',
+    time: '2:21',
+    body: 'thanks both ☕ adding to the room wiki',
+    avatarBg: 'linear-gradient(135deg, #ffd6a5, #b87840)',
+  },
 ];
 
 const TYPED_MSG = 'hey, this room bridges all our servers 🔗';
@@ -98,7 +140,15 @@ const REPLY_MSG: Message = {
 // ─── Icons ─────────────────────────────────────────────────────────────────────
 function LinkIcon() {
   return (
-    <svg width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2.5' strokeLinecap='round' strokeLinejoin='round'>
+    <svg
+      width='11'
+      height='11'
+      viewBox='0 0 24 24'
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='2.5'
+      strokeLinecap='round'
+      strokeLinejoin='round'>
       <path d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71' />
       <path d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71' />
     </svg>
@@ -107,15 +157,27 @@ function LinkIcon() {
 
 function SendIcon() {
   return (
-    <svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'>
-      <path d='M22 2L11 13' /><path d='M22 2L15 22L11 13L2 9L22 2Z' />
+    <svg
+      width='15'
+      height='15'
+      viewBox='0 0 24 24'
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='2'
+      strokeLinecap='round'
+      strokeLinejoin='round'>
+      <path d='M22 2L11 13' />
+      <path d='M22 2L15 22L11 13L2 9L22 2Z' />
     </svg>
   );
 }
 
 // ─── Sub-components ────────────────────────────────────────────────────────────
 function ServerIcon({
-  server, active, hasNotif, loopKey,
+  server,
+  active,
+  hasNotif,
+  loopKey,
 }: {
   server: typeof SERVERS[0];
   active: boolean;
@@ -124,7 +186,12 @@ function ServerIcon({
 }) {
   return (
     <Tooltip label={server.name} placement='right' hasArrow openDelay={200}>
-      <Box position='relative' display='flex' alignItems='center' cursor='default' pl='16px'>
+      <Box
+        position='relative'
+        display='flex'
+        alignItems='center'
+        cursor='default'
+        pl='16px'>
         <Box
           position='absolute'
           left='0'
@@ -170,7 +237,8 @@ function ServerIcon({
                 '60%': { transform: 'scale(1.5)', opacity: 1 },
                 '100%': { transform: 'scale(1)', opacity: 1 },
               },
-              animation: 'notifPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+              animation:
+                'notifPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
             }}
           />
         )}
@@ -179,10 +247,26 @@ function ServerIcon({
   );
 }
 
-function TypingIndicator({ name, avatarBg }: { name: string; avatarBg: string }) {
+function TypingIndicator({
+  name,
+  avatarBg,
+}: {
+  name: string;
+  avatarBg: string;
+}) {
   return (
     <Flex gap='10px' py='6px' px='16px' align='center'>
-      <Flex w='32px' h='32px' borderRadius='full' background={avatarBg} flexShrink={0} fontWeight={700} fontSize='12px' color='white' align='center' justify='center'>
+      <Flex
+        w='32px'
+        h='32px'
+        borderRadius='full'
+        background={avatarBg}
+        flexShrink={0}
+        fontWeight={700}
+        fontSize='12px'
+        color='white'
+        align='center'
+        justify='center'>
         {name[0].toUpperCase()}
       </Flex>
       <Text fontSize='12px' color={TEXT_MUTED} fontStyle='italic'>
@@ -194,7 +278,10 @@ function TypingIndicator({ name, avatarBg }: { name: string; avatarBg: string })
             mx='1px'
             display='inline-block'
             sx={{
-              '@keyframes tpulse': { '0%, 100%': { opacity: 0.2 }, '50%': { opacity: 1 } },
+              '@keyframes tpulse': {
+                '0%, 100%': { opacity: 0.2 },
+                '50%': { opacity: 1 },
+              },
               animation: `tpulse 1.2s ${i * 0.2}s ease-in-out infinite`,
             }}>
             ●
@@ -205,7 +292,13 @@ function TypingIndicator({ name, avatarBg }: { name: string; avatarBg: string })
   );
 }
 
-function MsgRow({ msg, highlightKey }: { msg: Message; highlightKey?: string }) {
+function MsgRow({
+  msg,
+  highlightKey,
+}: {
+  msg: Message;
+  highlightKey?: string;
+}) {
   return (
     <Flex
       key={highlightKey}
@@ -213,24 +306,59 @@ function MsgRow({ msg, highlightKey }: { msg: Message; highlightKey?: string }) 
       py='6px'
       px='16px'
       borderRadius='4px'
-      sx={highlightKey ? {
-        '@keyframes msgArrive': {
-          '0%': { background: 'rgba(255,220,0,0.22)', transform: 'translateX(-4px)' },
-          '30%': { background: 'rgba(255,220,0,0.1)', transform: 'translateX(0)' },
-          '100%': { background: 'transparent', transform: 'translateX(0)' },
-        },
-        animation: 'msgArrive 2.2s ease forwards',
-      } : {}}>
-      <Flex w='32px' h='32px' borderRadius='full' background={msg.avatarBg} flexShrink={0} fontWeight={700} fontSize='12px' color='white' align='center' justify='center'>
+      sx={
+        highlightKey
+          ? {
+              '@keyframes msgArrive': {
+                '0%': {
+                  background: 'rgba(255,220,0,0.22)',
+                  transform: 'translateX(-4px)',
+                },
+                '30%': {
+                  background: 'rgba(255,220,0,0.1)',
+                  transform: 'translateX(0)',
+                },
+                '100%': {
+                  background: 'transparent',
+                  transform: 'translateX(0)',
+                },
+              },
+              animation: 'msgArrive 2.2s ease forwards',
+            }
+          : {}
+      }>
+      <Flex
+        w='32px'
+        h='32px'
+        borderRadius='full'
+        background={msg.avatarBg}
+        flexShrink={0}
+        fontWeight={700}
+        fontSize='12px'
+        color='white'
+        align='center'
+        justify='center'>
         {msg.initial}
       </Flex>
       <Box flex={1}>
         <Flex gap='8px' align='baseline' mb='2px'>
-          <Text fontSize='13px' fontWeight={500} color={TEXT_PRIMARY}>{msg.name}</Text>
-          <Text fontSize='10px' color={TEXT_MUTED} letterSpacing='0.05em' textTransform='uppercase'>via {msg.from}</Text>
-          <Text fontSize='11px' color={TEXT_MUTED} ml='auto' fontFamily='mono'>{msg.time}</Text>
+          <Text fontSize='13px' fontWeight={500} color={TEXT_PRIMARY}>
+            {msg.name}
+          </Text>
+          <Text
+            fontSize='10px'
+            color={TEXT_MUTED}
+            letterSpacing='0.05em'
+            textTransform='uppercase'>
+            via {msg.from}
+          </Text>
+          <Text fontSize='11px' color={TEXT_MUTED} ml='auto' fontFamily='mono'>
+            {msg.time}
+          </Text>
         </Flex>
-        <Text fontSize='13px' color={TEXT_SECONDARY} lineHeight='1.5'>{msg.body}</Text>
+        <Text fontSize='13px' color={TEXT_SECONDARY} lineHeight='1.5'>
+          {msg.body}
+        </Text>
       </Box>
     </Flex>
   );
@@ -282,7 +410,7 @@ export function CrossServerCard() {
     offset += 350;
     t(() => {
       setPhase('sent');
-      setMessages(prev => [...prev, NEW_MSG]);
+      setMessages((prev) => [...prev, NEW_MSG]);
       setTypedChars(0);
       setTimeout(scrollToBottom, 30);
     }, offset);
@@ -299,7 +427,7 @@ export function CrossServerCard() {
     t(() => {
       setPhase('switching');
       setActiveServerId('game-jam');
-      setServerNotifs(prev => ({ ...prev, 'game-jam': false }));
+      setServerNotifs((prev) => ({ ...prev, 'game-jam': false }));
       setTimeout(scrollToBottom, 30);
     }, offset);
 
@@ -321,7 +449,7 @@ export function CrossServerCard() {
     t(() => {
       setPhase('replied');
       setTypingName(null);
-      setMessages(prev => [...prev, REPLY_MSG]);
+      setMessages((prev) => [...prev, REPLY_MSG]);
       setTimeout(scrollToBottom, 30);
     }, offset);
 
@@ -329,7 +457,7 @@ export function CrossServerCard() {
     offset += 700;
     t(() => {
       setPhase('backnotif');
-      setServerNotifs(prev => ({ ...prev, 'pixel-art': true }));
+      setServerNotifs((prev) => ({ ...prev, 'pixel-art': true }));
     }, offset);
 
     // ── Phase: backswitching (back to pixel-art) ───────────────────────────────
@@ -337,7 +465,7 @@ export function CrossServerCard() {
     t(() => {
       setPhase('backswitching');
       setActiveServerId('pixel-art');
-      setServerNotifs(prev => ({ ...prev, 'pixel-art': false }));
+      setServerNotifs((prev) => ({ ...prev, 'pixel-art': false }));
       setTimeout(scrollToBottom, 30);
     }, offset);
 
@@ -350,12 +478,13 @@ export function CrossServerCard() {
     t(() => setPhase('pause'), offset);
 
     offset += 700;
-    t(() => setLoopKey(k => k + 1), offset);
+    t(() => setLoopKey((k) => k + 1), offset);
 
     return () => timers.forEach(clearTimeout);
   }, [loopKey]);
 
-  const activeServer = SERVERS.find(s => s.id === activeServerId) ?? SERVERS[0];
+  const activeServer =
+    SERVERS.find((s) => s.id === activeServerId) ?? SERVERS[0];
   const channels = CHANNELS_BY_SERVER[activeServerId] ?? [];
   const activeChannelId = ACTIVE_CHANNEL_ID[activeServerId];
   const inputText = TYPED_MSG.slice(0, typedChars);
@@ -363,8 +492,11 @@ export function CrossServerCard() {
   const inputActive = phase === 'typing';
 
   let highlightMsgId: number | null = null;
-  if (phase === 'arrived') { highlightMsgId = NEW_MSG_ID; }
-  else if (phase === 'backarrived') { highlightMsgId = REPLY_MSG_ID; }
+  if (phase === 'arrived') {
+    highlightMsgId = NEW_MSG_ID;
+  } else if (phase === 'backarrived') {
+    highlightMsgId = REPLY_MSG_ID;
+  }
 
   return (
     <Box
@@ -387,8 +519,14 @@ export function CrossServerCard() {
         bg={BG_TOOLBAR}
         flexShrink={0}>
         <HStack gap='6px'>
-          {['r', 'y', 'g'].map(k => (
-            <Box key={k} w='10px' h='10px' borderRadius='full' bg='whiteAlpha.200' />
+          {['r', 'y', 'g'].map((k) => (
+            <Box
+              key={k}
+              w='10px'
+              h='10px'
+              borderRadius='full'
+              bg='whiteAlpha.200'
+            />
           ))}
         </HStack>
         <Text ml='8px' fontFamily='mono' fontSize='11px' color={TEXT_MUTED}>
@@ -406,7 +544,7 @@ export function CrossServerCard() {
           gap='8px'
           bg={BG_SERVERBAR}
           borderRight={`1px solid ${BORDER}`}>
-          {SERVERS.map(server => (
+          {SERVERS.map((server) => (
             <ServerIcon
               key={server.id}
               server={server}
@@ -418,17 +556,37 @@ export function CrossServerCard() {
         </Flex>
 
         {/* Channel list */}
-        <Flex flexDir='column' bg={BG_CHANNELS} borderRight={`1px solid ${BORDER}`} overflow='hidden'>
-          <Flex align='center' px='16px' py='14px' borderBottom={`1px solid ${BORDER}`} flexShrink={0}>
-            <Text fontSize='13px' fontWeight={700} color={TEXT_PRIMARY} letterSpacing='0.02em'>
+        <Flex
+          flexDir='column'
+          bg={BG_CHANNELS}
+          borderRight={`1px solid ${BORDER}`}
+          overflow='hidden'>
+          <Flex
+            align='center'
+            px='16px'
+            py='14px'
+            borderBottom={`1px solid ${BORDER}`}
+            flexShrink={0}>
+            <Text
+              fontSize='13px'
+              fontWeight={700}
+              color={TEXT_PRIMARY}
+              letterSpacing='0.02em'>
               {activeServer.name}
             </Text>
           </Flex>
           <Box px='8px' py='8px'>
-            <Text fontSize='10px' fontWeight={600} color={TEXT_MUTED} letterSpacing='0.1em' textTransform='uppercase' px='8px' mb='4px'>
+            <Text
+              fontSize='10px'
+              fontWeight={600}
+              color={TEXT_MUTED}
+              letterSpacing='0.1em'
+              textTransform='uppercase'
+              px='8px'
+              mb='4px'>
               Channels
             </Text>
-            {channels.map(ch => {
+            {channels.map((ch) => {
               const isActive = ch.id === activeChannelId;
               return (
                 <Flex
@@ -442,11 +600,22 @@ export function CrossServerCard() {
                   color={isActive ? TEXT_PRIMARY : TEXT_SECONDARY}
                   bg={isActive ? 'rgba(255,220,0,0.1)' : 'transparent'}>
                   {ch.bridged ? (
-                    <Box color='yellow.300' flexShrink={0}><LinkIcon /></Box>
+                    <Box color='yellow.300' flexShrink={0}>
+                      <LinkIcon />
+                    </Box>
                   ) : (
-                    <Text as='span' color={isActive ? 'yellow.300' : 'whiteAlpha.400'} fontSize='14px' lineHeight='1' flexShrink={0}>#</Text>
+                    <Text
+                      as='span'
+                      color={isActive ? 'yellow.300' : 'whiteAlpha.400'}
+                      fontSize='14px'
+                      lineHeight='1'
+                      flexShrink={0}>
+                      #
+                    </Text>
                   )}
-                  <Text fontSize='13px' flex={1} noOfLines={1}>{ch.name}</Text>
+                  <Text fontSize='13px' flex={1} noOfLines={1}>
+                    {ch.name}
+                  </Text>
                 </Flex>
               );
             })}
@@ -456,12 +625,30 @@ export function CrossServerCard() {
         {/* Main chat */}
         <Flex flexDir='column' bg={BG_MAIN} overflow='hidden'>
           {/* Channel header */}
-          <Flex align='center' gap='8px' px='16px' py='13px' borderBottom={`1px solid ${BORDER}`} flexShrink={0}>
-            <Box color='yellow.300'><LinkIcon /></Box>
-            <Text fontSize='14px' fontWeight={600} color={TEXT_PRIMARY}>late-night-coffee</Text>
+          <Flex
+            align='center'
+            gap='8px'
+            px='16px'
+            py='13px'
+            borderBottom={`1px solid ${BORDER}`}
+            flexShrink={0}>
+            <Box color='yellow.300'>
+              <LinkIcon />
+            </Box>
+            <Text fontSize='14px' fontWeight={600} color={TEXT_PRIMARY}>
+              late-night-coffee
+            </Text>
             <Flex align='center' gap='6px' ml='auto'>
-              <Box w='6px' h='6px' borderRadius='full' bg='green.400' flexShrink={0} />
-              <Text fontSize='11px' color={TEXT_MUTED} fontFamily='mono'>3 servers · 47 members</Text>
+              <Box
+                w='6px'
+                h='6px'
+                borderRadius='full'
+                bg='green.400'
+                flexShrink={0}
+              />
+              <Text fontSize='11px' color={TEXT_MUTED} fontFamily='mono'>
+                3 servers · 47 members
+              </Text>
             </Flex>
           </Flex>
 
@@ -474,9 +661,12 @@ export function CrossServerCard() {
             css={{
               '&::-webkit-scrollbar': { width: '4px' },
               '&::-webkit-scrollbar-track': { background: 'transparent' },
-              '&::-webkit-scrollbar-thumb': { background: 'rgba(255,255,255,0.1)', borderRadius: '2px' },
+              '&::-webkit-scrollbar-thumb': {
+                background: 'rgba(255,255,255,0.1)',
+                borderRadius: '2px',
+              },
             }}>
-            {messages.map(msg => (
+            {messages.map((msg) => (
               <MsgRow
                 key={msg.id}
                 msg={msg}
@@ -493,13 +683,23 @@ export function CrossServerCard() {
           </Box>
 
           {/* Animated input */}
-          <Flex px='16px' py='12px' gap='8px' borderTop={`1px solid ${BORDER}`} flexShrink={0} align='center'>
+          <Flex
+            px='16px'
+            py='12px'
+            gap='8px'
+            borderTop={`1px solid ${BORDER}`}
+            flexShrink={0}
+            align='center'>
             <Flex
               flex={1}
               bg='rgba(255,255,255,0.06)'
               border='1px solid'
-              borderColor={inputActive ? 'rgba(255,220,0,0.4)' : 'rgba(255,255,255,0.1)'}
-              boxShadow={inputActive ? '0 0 0 1px rgba(255,220,0,0.15)' : 'none'}
+              borderColor={
+                inputActive ? 'rgba(255,220,0,0.4)' : 'rgba(255,255,255,0.1)'
+              }
+              boxShadow={
+                inputActive ? '0 0 0 1px rgba(255,220,0,0.15)' : 'none'
+              }
               borderRadius='8px'
               px='14px'
               h='38px'
@@ -519,7 +719,10 @@ export function CrossServerCard() {
                       ml='1px'
                       verticalAlign='middle'
                       sx={{
-                        '@keyframes cursorBlink': { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0 } },
+                        '@keyframes cursorBlink': {
+                          '0%, 100%': { opacity: 1 },
+                          '50%': { opacity: 0 },
+                        },
                         animation: 'cursorBlink 0.7s step-start infinite',
                       }}
                     />
@@ -527,7 +730,9 @@ export function CrossServerCard() {
                 </Text>
               ) : (
                 <Text fontSize='13px' color='whiteAlpha.300' noOfLines={1}>
-                  {phase === 'idle' || phase === 'pause' ? 'Message #late-night-coffee...' : ''}
+                  {phase === 'idle' || phase === 'pause'
+                    ? 'Message #late-night-coffee...'
+                    : ''}
                 </Text>
               )}
             </Flex>
@@ -538,8 +743,16 @@ export function CrossServerCard() {
               align='center'
               justify='center'
               transition='all 0.2s'
-              color={typedChars === TYPED_MSG.length && phase === 'typing' ? 'yellow.300' : 'whiteAlpha.200'}
-              bg={typedChars === TYPED_MSG.length && phase === 'typing' ? 'rgba(255,220,0,0.1)' : 'transparent'}>
+              color={
+                typedChars === TYPED_MSG.length && phase === 'typing'
+                  ? 'yellow.300'
+                  : 'whiteAlpha.200'
+              }
+              bg={
+                typedChars === TYPED_MSG.length && phase === 'typing'
+                  ? 'rgba(255,220,0,0.1)'
+                  : 'transparent'
+              }>
               <SendIcon />
             </Flex>
           </Flex>

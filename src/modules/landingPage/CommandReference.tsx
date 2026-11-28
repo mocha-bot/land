@@ -1,7 +1,11 @@
 import { Box, Flex, SimpleGrid, Text } from '@chakra-ui/react';
 import { motion } from 'framer-motion';
 
-import { AnimateOnView, StaggerContainer, staggerItem } from '@/components/AnimateOnView/AnimateOnView';
+import {
+  AnimateOnView,
+  StaggerContainer,
+  staggerItem,
+} from '@/components/AnimateOnView/AnimateOnView';
 
 type Command = {
   cmd: string;
@@ -9,18 +13,45 @@ type Command = {
 };
 
 const roomCommands: Command[] = [
-  { cmd: '/room create', description: 'Create a new cross-server room and become its owner.' },
-  { cmd: '/room join <room_id>', description: 'Link the current channel to an existing room.' },
-  { cmd: '/room leave', description: 'Unlink the current channel from its room.' },
-  { cmd: '/room info', description: 'Show details about the room linked to this channel.' },
-  { cmd: '/room list', description: 'List all rooms you own across your servers.' },
+  {
+    cmd: '/room create',
+    description: 'Create a new cross-server room and become its owner.',
+  },
+  {
+    cmd: '/room join <room_id>',
+    description: 'Link the current channel to an existing room.',
+  },
+  {
+    cmd: '/room leave',
+    description: 'Unlink the current channel from its room.',
+  },
+  {
+    cmd: '/room info',
+    description: 'Show details about the room linked to this channel.',
+  },
+  {
+    cmd: '/room list',
+    description: 'List all rooms you own across your servers.',
+  },
 ];
 
 const modCommands: Command[] = [
-  { cmd: '/room ban <user>', description: 'Ban a user from sending messages in the room.' },
-  { cmd: '/room kick <user>', description: 'Remove a user from the room temporarily.' },
-  { cmd: '/room slowmode <seconds>', description: 'Apply a cooldown between messages in the room.' },
-  { cmd: '/room setting mention off', description: 'Block @everyone and @here mentions room-wide.' },
+  {
+    cmd: '/room ban <user>',
+    description: 'Ban a user from sending messages in the room.',
+  },
+  {
+    cmd: '/room kick <user>',
+    description: 'Remove a user from the room temporarily.',
+  },
+  {
+    cmd: '/room slowmode <seconds>',
+    description: 'Apply a cooldown between messages in the room.',
+  },
+  {
+    cmd: '/room setting mention off',
+    description: 'Block @everyone and @here mentions room-wide.',
+  },
 ];
 
 function CommandCard({ cmd, description }: Command) {
@@ -33,7 +64,10 @@ function CommandCard({ cmd, description }: Command) {
       borderRadius='lg'
       backgroundColor='rgba(0, 0, 0, 0.35)'
       border='1px solid rgba(255, 255, 255, 0.07)'
-      _hover={{ borderColor: 'rgba(255, 255, 255, 0.15)', backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
+      _hover={{
+        borderColor: 'rgba(255, 255, 255, 0.15)',
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+      }}
       transition='all 0.2s'>
       <Box
         as='code'
@@ -99,8 +133,22 @@ export function CommandReference() {
             maxW='2xl'>
             Everything you need, one slash away
           </Text>
-          <Text color='whiteAlpha.600' fontSize='sm' maxW='xl' lineHeight='tall'>
-            All Mocha commands are Discord slash commands — type <Box as='code' px={1} py={0.5} borderRadius='sm' bg='rgba(255,255,255,0.08)' fontSize='xs'>/</Box> in any channel to see them in-app.
+          <Text
+            color='whiteAlpha.600'
+            fontSize='sm'
+            maxW='xl'
+            lineHeight='tall'>
+            All Mocha commands are Discord slash commands. Type{' '}
+            <Box
+              as='code'
+              px={1}
+              py={0.5}
+              borderRadius='sm'
+              bg='rgba(255,255,255,0.08)'
+              fontSize='xs'>
+              /
+            </Box>{' '}
+            in any channel to see them in-app.
           </Text>
         </Flex>
       </AnimateOnView>

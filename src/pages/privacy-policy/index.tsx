@@ -45,49 +45,49 @@ function PrivacyPolicy() {
             When you use Mocha, we may collect and store the following:
           </Text>
           <Text>
-            — Discord user IDs, usernames, and display names — used to identify
+            • Discord user IDs, usernames, and display names, used to identify
             users across rooms and sessions
           </Text>
           <Text>
-            — Discord guild (server) IDs and names — used to associate guilds
+            • Discord guild (server) IDs and names, used to associate guilds
             with rooms and subscriptions
           </Text>
           <Text>
-            — Discord channel IDs — used to manage room-channel connections
+            • Discord channel IDs, used to manage room-channel connections
           </Text>
           <Text>
-            — Message metadata (sender ID, channel ID, timestamp) — used to
-            relay messages between connected servers. We do not store message
-            content beyond what is necessary for delivery.
+            • Message metadata (sender ID, channel ID, timestamp), used to relay
+            messages between connected servers. We do not store message content
+            beyond what is necessary for delivery.
           </Text>
           <Text>
-            — Subscription and entitlement data — plan type, binding reference,
+            • Subscription and entitlement data: plan type, binding reference,
             billing status, sourced from Whop
           </Text>
           <Text>
-            — Invitation link usage — hash, alias, usage count, and expiry
+            • Invitation link usage: hash, alias, usage count, and expiry
           </Text>
           <Text>
-            — Moderation records — room bans, mutes, moderator assignments, and
+            • Moderation records: room bans, mutes, moderator assignments, and
             audit logs
           </Text>
           <Text>
-            — Log files — IP addresses, browser type, timestamps, and referring
+            • Log files: IP addresses, browser type, timestamps, and referring
             pages for security and analytics
           </Text>
 
           <Heading>How We Use Your Data</Heading>
           <Text>We use the data collected to:</Text>
           <Text>
-            — Operate and deliver the Service, including cross-server room
+            • Operate and deliver the Service, including cross-server room
             relay, invitations, Donut matchmaking, and moderation
           </Text>
-          <Text>— Manage subscriptions and entitlements</Text>
+          <Text>• Manage subscriptions and entitlements</Text>
           <Text>
-            — Enforce our Terms of Service and Acceptable Use policies
+            • Enforce our Terms of Service and Acceptable Use policies
           </Text>
-          <Text>— Improve the reliability and performance of the Service</Text>
-          <Text>— Respond to support requests</Text>
+          <Text>• Improve the reliability and performance of the Service</Text>
+          <Text>• Respond to support requests</Text>
 
           <Heading>Third-Party Services</Heading>
           <Text>
@@ -95,12 +95,12 @@ function PrivacyPolicy() {
             necessary to operate the Service:
           </Text>
           <Text>
-            — Discord — the platform through which the bot operates.
+            • Discord: the platform through which the bot operates.
             Discord&apos;s Privacy Policy applies to data Discord collects
             directly.
           </Text>
           <Text>
-            — Whop (whop.com) — our payment processor. Whop handles all payment
+            • Whop (whop.com): our payment processor. Whop handles all payment
             data. We do not store credit card or payment details. Whop&apos;s
             Privacy Policy applies to payment data.
           </Text>
@@ -122,7 +122,7 @@ function PrivacyPolicy() {
             active, or as long as necessary to provide the Service. Moderation
             records (bans, audit logs) are retained for the lifetime of the room
             they belong to. You may request deletion of your data by contacting
-            us — see the Contact section below.
+            us. See the Contact section below.
           </Text>
 
           <Heading>Children</Heading>

@@ -114,8 +114,7 @@ export function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
               <VStack align='stretch' spacing={4}>
                 <Text fontSize='sm' opacity={0.8}>
                   Drop your email and we will let you know the moment early
-                  access opens. No spam — we will only reach out about your
-                  spot.
+                  access opens. No spam. We will only reach out about your spot.
                 </Text>
                 <FormControl isInvalid={!!clientError} isRequired>
                   <FormLabel fontSize='sm'>Email</FormLabel>

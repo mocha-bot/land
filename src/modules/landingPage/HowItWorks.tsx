@@ -2,7 +2,11 @@ import { Box, Flex, Icon, SimpleGrid, Text } from '@chakra-ui/react';
 import { motion } from 'framer-motion';
 import { FiInfo } from 'react-icons/fi';
 
-import { AnimateOnView, StaggerContainer, staggerItem } from '@/components/AnimateOnView/AnimateOnView';
+import {
+  AnimateOnView,
+  StaggerContainer,
+  staggerItem,
+} from '@/components/AnimateOnView/AnimateOnView';
 
 import { SectionHeading } from './SectionHeading';
 
@@ -15,7 +19,14 @@ type StepProps = {
   tip?: string;
 };
 
-function Step({ step, title, description, command, commandLabel, tip }: StepProps) {
+function Step({
+  step,
+  title,
+  description,
+  command,
+  commandLabel,
+  tip,
+}: StepProps) {
   return (
     <Flex
       flexDirection='column'
@@ -85,7 +96,13 @@ function Step({ step, title, description, command, commandLabel, tip }: StepProp
           backgroundColor='rgba(255, 255, 255, 0.03)'
           border='1px solid rgba(255, 255, 255, 0.06)'
           alignItems='flex-start'>
-          <Icon as={FiInfo} color='yellow.300' boxSize={3.5} mt='2px' flexShrink={0} />
+          <Icon
+            as={FiInfo}
+            color='yellow.300'
+            boxSize={3.5}
+            mt='2px'
+            flexShrink={0}
+          />
           <Text color='whiteAlpha.700' fontSize='xs' lineHeight={1.6}>
             {tip}
           </Text>
@@ -100,7 +117,7 @@ const steps: StepProps[] = [
     step: 1,
     title: 'Invite Mocha to your server',
     description:
-      'Add the Mocha bot to your Discord server from the dashboard. You only need to do this once per server — Mocha is now ready to manage rooms in any channel you choose.',
+      'Add the Mocha bot to your Discord server from the dashboard. You only need to do this once per server. Mocha is now ready to manage rooms in any channel you choose.',
     commandLabel: 'In Discord',
     command: '/room create',
     tip: 'The creator of a room becomes its owner and can manage settings, members, and permissions.',
@@ -112,13 +129,13 @@ const steps: StepProps[] = [
       'Browse public rooms on mocha-bot.xyz/search. Each room page shows its name, description, rating, and how many servers have already joined. When you find one you like, click "Join Room" to get the room ID.',
     commandLabel: 'Room page',
     command: 'mocha-bot.xyz/room/<slug>',
-    tip: 'The room ID looks like ROOM-xxxxxxxxx. Copy it directly from the Join Room modal — you will need it in the next step.',
+    tip: 'The room ID looks like ROOM-xxxxxxxxx. Copy it directly from the Join Room modal. You will need it in the next step.',
   },
   {
     step: 3,
     title: 'Link a channel to the room',
     description:
-      'Go to your Discord server, pick the channel you want to bridge, and run the join command with the room ID you copied. Mocha links that channel to the room instantly — no approval needed.',
+      'Go to your Discord server, pick the channel you want to bridge, and run the join command with the room ID you copied. Mocha links that channel to the room instantly, no approval needed.',
     commandLabel: 'Your channel',
     command: '/room join <room_id>',
     tip: 'Each channel joins independently. One server can connect different channels to different rooms at the same time.',
@@ -127,7 +144,7 @@ const steps: StepProps[] = [
     step: 4,
     title: 'Chat across every server',
     description:
-      'Once joined, messages sent in that channel appear in every other server connected to the same room — in real time. No bots to ping, no relay delays. Just type and your words reach the whole room.',
+      'Once joined, messages sent in that channel appear in every other server connected to the same room in real time. No bots to ping, no relay delays. Just type and your words reach the whole room.',
     commandLabel: 'Then type',
     command: '# messages sync in real time',
     tip: 'Room owners can restrict @mentions and set message filters to keep the cross-server chat clean.',
@@ -145,7 +162,7 @@ export function HowItWorks() {
       <AnimateOnView>
         <SectionHeading
           title='From zero to cross-server chat in four steps'
-          description='Mocha works at the channel level — one channel joins one room. Any server, any channel, any room.'
+          description='Mocha works at the channel level: one channel joins one room. Any server, any channel, any room.'
         />
       </AnimateOnView>
       <StaggerContainer>

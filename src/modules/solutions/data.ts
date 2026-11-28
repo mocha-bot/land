@@ -20,7 +20,7 @@ export const solutions: Solution[] = [
     title: 'Gaming Communities',
     tagline: 'Find teammates across every server',
     description:
-      'Five different Discord servers all play the same game but stay siloed. With Mocha, each server links a channel to a shared room — players find teammates, share clips, and coordinate events across every server at once.',
+      'Five different Discord servers all play the same game but stay siloed. With Mocha, each server links a channel to a shared room, so players find teammates, share clips, and coordinate events across every server at once.',
     features: [
       {
         title: 'Cross-server LFG in one room',
@@ -32,7 +32,7 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Shared clip and highlight channels',
-        body: 'Bridge highlight channels across servers so the best plays reach the widest audience — no re-posting, no missing out.',
+        body: 'Bridge highlight channels across servers so the best plays reach the widest audience. No re-posting, no missing out.',
       },
     ],
     relatedSlugs: ['fan-clubs', 'events', 'creator-networks'],
@@ -43,7 +43,7 @@ export const solutions: Solution[] = [
     title: 'Study Groups',
     tagline: 'Collaborate across universities',
     description:
-      'Students from different universities create their own servers but want to collaborate on the same subject. A Mocha room connects all of them — questions get answers from a much wider pool of people.',
+      'Students from different universities create their own servers but want to collaborate on the same subject. A Mocha room connects all of them, so questions get answers from a much wider pool of people.',
     features: [
       {
         title: 'Wider knowledge pool, same server',
@@ -58,7 +58,11 @@ export const solutions: Solution[] = [
         body: 'Coordinate group study sessions in a shared room. Students from any connected server can join, ask questions, and collaborate in real time.',
       },
     ],
-    relatedSlugs: ['open-source', 'professional-networks', 'developer-communities'],
+    relatedSlugs: [
+      'open-source',
+      'professional-networks',
+      'developer-communities',
+    ],
   },
   {
     slug: 'open-source',
@@ -81,7 +85,11 @@ export const solutions: Solution[] = [
         body: 'New contributors join via their own community server. They get access to the project room without leaving their familiar environment.',
       },
     ],
-    relatedSlugs: ['developer-communities', 'study-groups', 'professional-networks'],
+    relatedSlugs: [
+      'developer-communities',
+      'study-groups',
+      'professional-networks',
+    ],
   },
   {
     slug: 'creator-networks',
@@ -89,11 +97,11 @@ export const solutions: Solution[] = [
     title: 'Creator Networks',
     tagline: 'Connect fan servers worldwide',
     description:
-      'Content creators each run their own fan server. A Mocha room lets them bridge a collab channel — fans from every server interact, discover new creators, and cross-pollinate communities organically.',
+      'Content creators each run their own fan server. A Mocha room lets them bridge a collab channel where fans from every server interact, discover new creators, and cross-pollinate communities organically.',
     features: [
       {
         title: 'Cross-pollinate without losing identity',
-        body: 'Create a collab room that fans from any partner server can join. Each server keeps its own brand and rules — only the conversation is shared.',
+        body: 'Create a collab room that fans from any partner server can join. Each server keeps its own brand and rules. Only the conversation is shared.',
       },
       {
         title: 'Collab drops reach everyone at once',
@@ -101,7 +109,7 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Fan discovery built in',
-        body: 'Fans naturally discover adjacent creators through shared rooms — organic growth without paid promotion.',
+        body: 'Fans naturally discover adjacent creators through shared rooms: organic growth without paid promotion.',
       },
     ],
     relatedSlugs: ['fan-clubs', 'gaming', 'events'],
@@ -116,7 +124,7 @@ export const solutions: Solution[] = [
     features: [
       {
         title: 'Global announcements, local servers',
-        body: 'Broadcast product launches, patches, and news into every regional server at once — without maintaining separate announcement bots.',
+        body: 'Broadcast product launches, patches, and news into every regional server at once, without maintaining separate announcement bots.',
       },
       {
         title: 'Cross-region events',
@@ -124,7 +132,7 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Preserve regional identity',
-        body: 'Each region keeps its own channels, moderation, and culture. Only the global room is shared — everything else stays local.',
+        body: 'Each region keeps its own channels, moderation, and culture. Only the global room is shared. Everything else stays local.',
       },
     ],
     relatedSlugs: ['events', 'gaming', 'professional-networks'],
@@ -135,11 +143,11 @@ export const solutions: Solution[] = [
     title: 'Events & Conferences',
     tagline: 'Attendee chat across communities',
     description:
-      'Organizers spin up an event room, then every participating community server joins. Attendees chat, ask speakers questions, and share resources — all from their home server without switching.',
+      'Organizers spin up an event room, then every participating community server joins. Attendees chat, ask speakers questions, and share resources, all from their home server without switching.',
     features: [
       {
         title: 'Event chat without a new server',
-        body: 'Organizers create a Mocha room for the event. Every participating community connects their channel — no one needs to join yet another Discord server.',
+        body: 'Organizers create a Mocha room for the event. Every participating community connects their channel, so no one needs to join yet another Discord server.',
       },
       {
         title: 'Live Q&A across communities',
@@ -147,7 +155,7 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Resource sharing post-event',
-        body: 'Slides, recordings, and follow-up links posted in the room appear in every connected server — no hunting across multiple channels.',
+        body: 'Slides, recordings, and follow-up links posted in the room appear in every connected server. No hunting across multiple channels.',
       },
     ],
     relatedSlugs: ['regional-communities', 'creator-networks', 'gaming'],
@@ -166,7 +174,7 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Showcase to the whole ecosystem',
-        body: 'Developers share projects in one room and reach audiences across every connected community — not just their primary server.',
+        body: 'Developers share projects in one room and reach audiences across every connected community, not just their primary server.',
       },
       {
         title: 'Release radar across the stack',
@@ -181,7 +189,7 @@ export const solutions: Solution[] = [
     title: 'Fan Clubs & Fandoms',
     tagline: 'Unite fans across every server',
     description:
-      'Every fandom has dozens of Discord servers — official, regional, ship-specific, era-specific. Mocha connects them so fans can find each other, share news, and celebrate together without constant server-hopping.',
+      'Every fandom has dozens of Discord servers: official, regional, ship-specific, era-specific. Mocha connects them so fans can find each other, share news, and celebrate together without constant server-hopping.',
     features: [
       {
         title: 'One room for every corner of the fandom',
@@ -189,7 +197,7 @@ export const solutions: Solution[] = [
       },
       {
         title: 'News reaches every server instantly',
-        body: 'Drop comeback announcements, tour dates, and content releases in a single room — every connected fan server sees them at the same moment.',
+        body: 'Drop comeback announcements, tour dates, and content releases in a single room, and every connected fan server sees them at the same moment.',
       },
       {
         title: 'Fan events that span communities',
@@ -208,18 +216,22 @@ export const solutions: Solution[] = [
     features: [
       {
         title: 'Governance across the ecosystem',
-        body: 'Link governance channels from every partner community. Proposals, votes, and discussions reach the whole ecosystem simultaneously — not just one server.',
+        body: 'Link governance channels from every partner community. Proposals, votes, and discussions reach the whole ecosystem simultaneously, not just one server.',
       },
       {
         title: 'Cross-chain collaboration rooms',
-        body: 'Projects building across multiple chains connect their communities in a shared room — developers, token holders, and contributors coordinate in one place.',
+        body: 'Projects building across multiple chains connect their communities in a shared room where developers, token holders, and contributors coordinate in one place.',
       },
       {
         title: 'Protocol announcements, everywhere at once',
         body: 'Security updates, upgrade announcements, and launch news posted once reach every community that has joined the room.',
       },
     ],
-    relatedSlugs: ['open-source', 'professional-networks', 'developer-communities'],
+    relatedSlugs: [
+      'open-source',
+      'professional-networks',
+      'developer-communities',
+    ],
   },
   {
     slug: 'professional-networks',
@@ -231,11 +243,11 @@ export const solutions: Solution[] = [
     features: [
       {
         title: 'Job board that spans communities',
-        body: 'Post opportunities in a shared room that reaches professionals across every connected server — candidates and employers find each other across the whole network.',
+        body: 'Post opportunities in a shared room that reaches professionals across every connected server, so candidates and employers find each other across the whole network.',
       },
       {
         title: 'Mentorship without server migration',
-        body: 'Mentors from senior communities and mentees from junior ones connect through a shared room — no one needs to abandon their home server.',
+        body: 'Mentors from senior communities and mentees from junior ones connect through a shared room, and no one needs to abandon their home server.',
       },
       {
         title: 'Industry knowledge, pooled',
@@ -250,6 +262,10 @@ export function getSolutionBySlug(slug: string): Solution | undefined {
   return solutions.find((s) => s.slug === slug);
 }
 
-export function getRelatedSolutions(slugs: [string, string, string]): Solution[] {
-  return slugs.map((slug) => solutions.find((s) => s.slug === slug)).filter(Boolean) as Solution[];
+export function getRelatedSolutions(
+  slugs: [string, string, string],
+): Solution[] {
+  return slugs
+    .map((slug) => solutions.find((s) => s.slug === slug))
+    .filter(Boolean) as Solution[];
 }

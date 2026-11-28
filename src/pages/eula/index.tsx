@@ -62,7 +62,7 @@ function Eula() {
           <Heading>Bot Permissions</Heading>
           <Text>
             By inviting Mocha to your Discord server, you grant the bot the
-            permissions required to operate — including reading and sending
+            permissions required to operate, including reading and sending
             messages, managing channels, and kicking members (for cross-server
             moderation). You may revoke these permissions at any time by
             removing the bot or adjusting its role permissions. Revoking

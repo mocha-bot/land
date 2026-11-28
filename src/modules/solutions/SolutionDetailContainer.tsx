@@ -242,7 +242,7 @@ export function SolutionDetailContainer({
                 maxW='lg'
                 lineHeight='tall'>
                 Add Mocha to your server in seconds. No data migration, no
-                server merging — just rooms that connect.
+                server merging. Just rooms that connect.
               </Text>
               <Button
                 as='a'

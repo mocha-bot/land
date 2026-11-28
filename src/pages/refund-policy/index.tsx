@@ -49,7 +49,7 @@ function RefundPolicy() {
             dissatisfaction with the service.
           </Text>
 
-          <Heading>Digital Service — Immediate Access</Heading>
+          <Heading>Digital Service: Immediate Access</Heading>
           <Text>
             Mocha delivers premium features as a digital service made available
             immediately upon purchase. Because access is granted instantly upon

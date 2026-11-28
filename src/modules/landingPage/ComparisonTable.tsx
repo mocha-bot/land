@@ -1,8 +1,19 @@
-import { Box, Flex, Icon, SimpleGrid, Text, useBreakpointValue } from '@chakra-ui/react';
+import {
+  Box,
+  Flex,
+  Icon,
+  SimpleGrid,
+  Text,
+  useBreakpointValue,
+} from '@chakra-ui/react';
 import { motion } from 'framer-motion';
 import { FiCheck, FiX } from 'react-icons/fi';
 
-import { AnimateOnView, StaggerContainer, staggerItem } from '@/components/AnimateOnView/AnimateOnView';
+import {
+  AnimateOnView,
+  StaggerContainer,
+  staggerItem,
+} from '@/components/AnimateOnView/AnimateOnView';
 
 import { SectionHeading } from './SectionHeading';
 
@@ -49,19 +60,40 @@ const columns: Column[] = [
   },
 ];
 
-function CellDisplay({ value, highlight }: { value: CellValue; highlight?: boolean }) {
+function CellDisplay({
+  value,
+  highlight,
+}: {
+  value: CellValue;
+  highlight?: boolean;
+}) {
   if (value === true) {
     return (
-      <Icon as={FiCheck} aria-label='Yes' color={highlight ? 'yellow.300' : 'green.300'} boxSize={5} strokeWidth={2.5} />
+      <Icon
+        as={FiCheck}
+        aria-label='Yes'
+        color={highlight ? 'yellow.300' : 'green.300'}
+        boxSize={5}
+        strokeWidth={2.5}
+      />
     );
   }
   if (value === false) {
     return (
-      <Icon as={FiX} aria-label='No' color='whiteAlpha.500' boxSize={5} strokeWidth={2} />
+      <Icon
+        as={FiX}
+        aria-label='No'
+        color='whiteAlpha.500'
+        boxSize={5}
+        strokeWidth={2}
+      />
     );
   }
   return (
-    <Text color={highlight ? 'yellow.200' : 'whiteAlpha.800'} fontSize='sm' fontWeight={highlight ? 'semibold' : 'normal'}>
+    <Text
+      color={highlight ? 'yellow.200' : 'whiteAlpha.800'}
+      fontSize='sm'
+      fontWeight={highlight ? 'semibold' : 'normal'}>
       {value}
     </Text>
   );
@@ -75,7 +107,9 @@ function OptionCard({ col }: { col: Column }) {
       borderRadius='xl'
       overflow='hidden'
       border='1px solid'
-      borderColor={col.highlight ? 'rgba(255,220,0,0.4)' : 'rgba(255,255,255,0.08)'}
+      borderColor={
+        col.highlight ? 'rgba(255,220,0,0.4)' : 'rgba(255,255,255,0.08)'
+      }
       boxShadow={col.highlight ? '0 0 32px rgba(255,220,0,0.08)' : 'none'}
       position='relative'>
       {col.highlight && (
@@ -92,7 +126,9 @@ function OptionCard({ col }: { col: Column }) {
       <Box
         px={5}
         py={4}
-        backgroundColor={col.highlight ? 'rgba(255,220,0,0.08)' : 'rgba(0,0,0,0.5)'}>
+        backgroundColor={
+          col.highlight ? 'rgba(255,220,0,0.08)' : 'rgba(0,0,0,0.5)'
+        }>
         <Text
           color={col.highlight ? 'yellow.300' : 'white'}
           fontWeight='bold'
@@ -113,11 +149,17 @@ function OptionCard({ col }: { col: Column }) {
           alignItems='center'
           backgroundColor={(() => {
             const even = i % 2 === 0;
-            if (col.highlight) { return even ? 'rgba(255,220,0,0.03)' : 'rgba(255,220,0,0.01)'; }
+            if (col.highlight) {
+              return even ? 'rgba(255,220,0,0.03)' : 'rgba(255,220,0,0.01)';
+            }
             return even ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.15)';
           })()}
           borderTop='1px solid rgba(255,255,255,0.05)'>
-          <Text color='whiteAlpha.800' fontSize='sm' maxW='60%' lineHeight='short'>
+          <Text
+            color='whiteAlpha.800'
+            fontSize='sm'
+            maxW='60%'
+            lineHeight='short'>
             {feature}
           </Text>
           <CellDisplay value={col.values[i]} highlight={col.highlight} />
@@ -130,9 +172,15 @@ function OptionCard({ col }: { col: Column }) {
 // Desktop: classic table
 function DesktopTable() {
   return (
-    <Box borderRadius='xl' border='1px solid rgba(255,255,255,0.08)' overflow='hidden'>
+    <Box
+      borderRadius='xl'
+      border='1px solid rgba(255,255,255,0.08)'
+      overflow='hidden'>
       {/* Header */}
-      <SimpleGrid columns={4} backgroundColor='rgba(0,0,0,0.6)' borderBottom='1px solid rgba(255,255,255,0.08)'>
+      <SimpleGrid
+        columns={4}
+        backgroundColor='rgba(0,0,0,0.6)'
+        borderBottom='1px solid rgba(255,255,255,0.08)'>
         <Box px={6} py={5} />
         {columns.map((col) => (
           <Box
@@ -140,8 +188,14 @@ function DesktopTable() {
             px={6}
             py={5}
             borderLeft='1px solid rgba(255,255,255,0.08)'
-            backgroundColor={col.highlight ? 'rgba(255,220,0,0.07)' : 'transparent'}
-            borderTop={col.highlight ? '2px solid rgba(255,220,0,0.5)' : '2px solid transparent'}
+            backgroundColor={
+              col.highlight ? 'rgba(255,220,0,0.07)' : 'transparent'
+            }
+            borderTop={
+              col.highlight
+                ? '2px solid rgba(255,220,0,0.5)'
+                : '2px solid transparent'
+            }
             position='relative'>
             {col.highlight && (
               <Box
@@ -172,9 +226,15 @@ function DesktopTable() {
           key={feature}
           columns={4}
           backgroundColor={i % 2 === 0 ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.15)'}
-          borderBottom={i < features.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none'}>
+          borderBottom={
+            i < features.length - 1
+              ? '1px solid rgba(255,255,255,0.05)'
+              : 'none'
+          }>
           <Box px={6} py={4}>
-            <Text color='whiteAlpha.900' fontSize='sm'>{feature}</Text>
+            <Text color='whiteAlpha.900' fontSize='sm'>
+              {feature}
+            </Text>
           </Box>
           {columns.map((col) => (
             <Box
@@ -184,7 +244,9 @@ function DesktopTable() {
               display='flex'
               alignItems='center'
               borderLeft='1px solid rgba(255,255,255,0.05)'
-              backgroundColor={col.highlight ? 'rgba(255,220,0,0.04)' : 'transparent'}>
+              backgroundColor={
+                col.highlight ? 'rgba(255,220,0,0.04)' : 'transparent'
+              }>
               <CellDisplay value={col.values[i]} highlight={col.highlight} />
             </Box>
           ))}
@@ -207,7 +269,7 @@ export function ComparisonTable() {
         color='white'>
         <SectionHeading
           title='The fastest path to cross-server chat'
-          description='Compared to alternatives, Mocha gives your community cross-server messaging in minutes — no dev work, no coordination overhead.'
+          description='Compared to alternatives, Mocha gives your community cross-server messaging in minutes, with no dev work and no coordination overhead.'
         />
 
         {isMobile ? (

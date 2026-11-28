@@ -102,8 +102,8 @@ export function Hero() {
             fontWeight='normal'
             maxW='34em'
             sx={{ textWrap: 'pretty' }}>
-            Mocha is a Discord bot that lets communities create shared rooms —
-            one message reaches every connected server at once. No more jumping
+            Mocha is a Discord bot that lets communities create shared rooms.
+            One message reaches every connected server at once. No more jumping
             between servers to stay in the loop.
           </Text>
         </VStack>

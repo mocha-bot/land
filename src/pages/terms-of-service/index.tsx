@@ -19,7 +19,7 @@ function TermsOfService() {
         {generateNextSeo({
           title: 'Terms of Service',
           description:
-            'Read the terms governing the use of Mocha — accounts, acceptable use, payments, intellectual property, and termination.',
+            'Read the terms governing the use of Mocha: accounts, acceptable use, payments, intellectual property, and termination.',
           canonical,
           languageAlternates: buildLanguageAlternates('/terms-of-service'),
           openGraph: {
@@ -54,7 +54,7 @@ function TermsOfService() {
           <Heading>Description of Service</Heading>
           <Text>
             Mocha is a Discord bot and platform that connects communities
-            through cross-server &quot;rooms&quot; — shared community hubs that
+            through cross-server &quot;rooms&quot;, shared community hubs that
             multiple Discord servers can join simultaneously. Features include
             cross-server channels, invitation links, Donut matchmaking
             (automated member pairing), room moderation, welcome messages, and
@@ -74,15 +74,16 @@ function TermsOfService() {
           <Text>
             Premium features are offered as paid subscriptions processed through
             Whop (whop.com), our third-party payment provider. Subscriptions are
-            bound to a specific binding — a room, a Discord guild (server), or
-            an individual user account — as selected at the time of purchase. A
-            room subscription applies only to that room; a guild subscription
-            applies only to that Discord server. Subscriptions renew
-            automatically at the end of each billing period unless cancelled.
-            You may cancel at any time through your Whop account or via the
-            /subscribe command in Discord. Cancellation takes effect at the end
-            of the current billing period, after which your binding reverts to
-            the free tier. Refund eligibility is governed by our Refund Policy.
+            bound to a specific binding, either a room, a Discord guild
+            (server), or an individual user account, as selected at the time of
+            purchase. A room subscription applies only to that room; a guild
+            subscription applies only to that Discord server. Subscriptions
+            renew automatically at the end of each billing period unless
+            cancelled. You may cancel at any time through your Whop account or
+            via the /subscribe command in Discord. Cancellation takes effect at
+            the end of the current billing period, after which your binding
+            reverts to the free tier. Refund eligibility is governed by our
+            Refund Policy.
           </Text>
 
           <Heading>Account and Server Responsibilities</Heading>

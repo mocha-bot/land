@@ -34,7 +34,7 @@ export default async function handler(
   }
 
   const safeEmail = email.replace(/`/g, '\'');
-  const content = `**New waitlist signup** \`${safeEmail}\` — \`${new Date().toISOString()}\``;
+  const content = `**New waitlist signup** \`${safeEmail}\` at \`${new Date().toISOString()}\``;
 
   try {
     const discordRes = await fetch(webhookUrl, {

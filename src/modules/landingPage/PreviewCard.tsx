@@ -111,7 +111,7 @@ const SEED_MESSAGES: Record<string, Message[]> = {
       name: 'leo',
       from: 'game jam',
       time: '2:19',
-      body: 'try recalibrating in driver settings — happens every os update',
+      body: 'try recalibrating in driver settings, it happens every os update',
       avatarBg: 'linear-gradient(135deg, #b5ead7, #3a7a5a)',
     },
     {
@@ -184,7 +184,7 @@ const SEED_MESSAGES: Record<string, Message[]> = {
       name: 'moss',
       from: 'indie devs',
       time: '11:15',
-      body: 'devlog friday is back — drop your updates here',
+      body: 'devlog friday is back! drop your updates here',
       avatarBg: 'linear-gradient(135deg, #ffd6a5, #b87840)',
     },
   ],

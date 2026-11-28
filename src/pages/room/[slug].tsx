@@ -138,7 +138,7 @@ export default function Index() {
   const canonical = buildCanonical(path, router.locale);
   const description =
     room.description?.trim() ||
-    `Join ${room.name} on Mocha — a cross-server Discord community room.`;
+    `Join ${room.name} on Mocha, a cross-server Discord community room.`;
 
   return (
     <>
