@@ -42,6 +42,16 @@ const theme = extendTheme({
   letterSpacings: {
     widest: '0.625em',
   },
+  textStyles: {
+    // Designer's small-label style (same model as the footer column titles).
+    label: {
+      fontSize: '12px',
+      fontWeight: 'medium',
+      letterSpacing: 'widest',
+      textTransform: 'uppercase',
+      lineHeight: 1.6,
+    },
+  },
   lineHeights: {
     smaller: 0.75,
     small: 0.875,

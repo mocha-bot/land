@@ -74,7 +74,7 @@ export function Invitation() {
               py={5}
               px={6}
               href='https://dash.mocha-bot.xyz'>
-              Get Access
+              Open dashboard
             </Button>
           </Flex>
         </Flex>

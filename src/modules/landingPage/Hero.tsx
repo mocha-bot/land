@@ -1,4 +1,5 @@
 import {
+  Box,
   Flex,
   HStack,
   IconButton,
@@ -40,12 +41,12 @@ export function Hero() {
   return (
     <Flex
       w='full'
-      minH='100vh'
-      pt={{ base: 8, md: 12, lg: 44 }}
+      minH={{ base: 'auto', lg: '100vh' }}
+      pt={{ base: 10, md: 16, lg: 32 }}
       pb={{ base: 12, md: 16 }}
       flexDirection='column'
       justifyContent='center'
-      gap={32}
+      gap={{ base: 12, lg: 16 }}
       id='about-us'>
       <Flex
         w='full'
@@ -55,7 +56,7 @@ export function Hero() {
         gap={{ base: 16, lg: 12 }}>
         <VStack
           alignItems='flex-start'
-          spacing={12}
+          spacing={{ base: 6, md: 8 }}
           flex={1}
           as={motion.div}
           initial={{ opacity: 1, y: 24 }}
@@ -72,32 +73,35 @@ export function Hero() {
             border='1px solid rgba(255, 255, 255, 0.15)'
             backgroundColor='rgba(255, 255, 255, 0.06)'
             backdropFilter='blur(8px)'>
-            <Text
-              fontSize='xs'
-              color='yellow.300'
-              fontWeight='bold'
-              letterSpacing='wider'
-              textTransform='uppercase'>
-              ✦ For Discord
-            </Text>
-            <Text fontSize='xs' color='whiteAlpha.400'>
-              ·
-            </Text>
-            <Text fontSize='xs' color='whiteAlpha.700' fontWeight='medium'>
+            <Box
+              w='6px'
+              h='6px'
+              borderRadius='full'
+              bg='yellow.300'
+              boxShadow='0 0 8px rgba(250, 240, 137, 0.6)'
+              flexShrink={0}
+            />
+            <Text fontSize='sm' color='whiteAlpha.800' fontWeight='medium'>
               Like Slack Connect, but built for communities
             </Text>
           </Flex>
           <Text
+            as='h1'
             color='white'
-            fontSize={{ base: '5xl', lg: '6xl' }}
-            lineHeight='none'>
+            fontSize={{ base: '44px', md: '56px', lg: '68px' }}
+            lineHeight={1.04}
+            fontWeight='medium'
+            letterSpacing='-0.035em'
+            sx={{ textWrap: 'balance' }}>
             Cross-server chat for Discord communities
           </Text>
           <Text
-            color='white'
-            fontSize={20}
-            lineHeight='none'
-            fontWeight='light'>
+            color='whiteAlpha.800'
+            fontSize={{ base: 'lg', md: 'xl' }}
+            lineHeight={1.6}
+            fontWeight='normal'
+            maxW='34em'
+            sx={{ textWrap: 'pretty' }}>
             Mocha is a Discord bot that lets communities create shared rooms —
             one message reaches every connected server at once. No more jumping
             between servers to stay in the loop.
@@ -125,7 +129,7 @@ export function Hero() {
               px={10}
               variant='glass-ghost'
               href='https://dash.mocha-bot.xyz'>
-              Get Access
+              Open dashboard
             </Button>
           </HStack>
           <HStack gap={8} display={{ base: 'none', md: 'flex' }}>
