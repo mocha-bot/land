@@ -158,9 +158,9 @@
 }
 
 .flareTopRight {
-  /* Behind the hero card and chat demo */
-  top: 420px;
-  right: -340px;
+  /* Cool rim light behind the corner planet and hero card */
+  top: -80px;
+  right: -300px;
   width: 900px;
   height: 760px;
   background: radial-gradient(
@@ -223,115 +223,47 @@
 }
 
 /* ── Planets ────────────────────────────────────────────── */
+/* Photographic gas giants from the designer's planet set (see 404 page),
+   cropped by the page edge so they read as large and distant. */
 .planet {
   position: absolute;
-  border-radius: 50%;
   pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
   will-change: transform;
   transform: translateZ(0);
-  contain: layout paint;
   z-index: -1;
 }
 
-/* Large ringed gas giant — top-right corner */
-.planetLarge {
-  top: 400px;
-  right: -70px;
-  width: 220px;
-  height: 220px;
-  background: radial-gradient(
-    circle at 35% 35%,
-    #4a9eff 0%,
-    #1a5cb8 30%,
-    #0b3447 65%,
-    #040e1a 100%
+/* Hero: planet curving in from the top-right corner, behind the glass card */
+.planetCorner {
+  top: 0;
+  right: 0;
+  width: 652px;
+  height: 553px;
+  background-image: url('/assets/images/planet-gas-corner.webp');
+  background-position: top right;
+  opacity: 0.6;
+  /* Fade the inner edge into space so the planet sits behind the page, not on it */
+  -webkit-mask-image: radial-gradient(
+    120% 120% at 100% 0%,
+    #000 45%,
+    transparent 85%
   );
-  box-shadow: inset -18px -18px 40px rgba(0, 0, 0, 0.6),
-    0 0 60px rgba(2, 173, 255, 0.15), 0 0 120px rgba(2, 173, 255, 0.06);
-  animation: floatA 22s ease-in-out infinite alternate;
+  mask-image: radial-gradient(120% 120% at 100% 0%, #000 45%, transparent 85%);
+  animation: floatA 24s ease-in-out infinite alternate;
 }
 
-/* Ring around the large planet */
-.planetLarge::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 320px;
-  height: 80px;
-  margin-top: -40px;
-  margin-left: -160px;
-  border-radius: 50%;
-  border: 10px solid transparent;
-  border-top-color: rgba(143, 194, 225, 0.25);
-  border-bottom-color: rgba(2, 173, 255, 0.12);
-  transform: rotateX(72deg) rotateZ(-15deg);
-  box-shadow: 0 0 20px rgba(2, 173, 255, 0.1);
-}
-
-/* Atmosphere glow on large planet */
-.planetLarge::after {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 35%,
-    transparent 60%,
-    rgba(2, 173, 255, 0.12) 80%,
-    rgba(2, 173, 255, 0.04) 100%
-  );
-}
-
-/* Small warm planet — bottom-left */
-.planetSmall {
-  bottom: 640px;
-  left: -40px;
-  width: 110px;
-  height: 110px;
-  background: radial-gradient(
-    circle at 38% 32%,
-    #fde08a 0%,
-    #f4a93a 25%,
-    #c96b1a 55%,
-    #5a2808 85%,
-    #1a0a02 100%
-  );
-  box-shadow: inset -10px -10px 24px rgba(0, 0, 0, 0.5),
-    0 0 30px rgba(253, 184, 51, 0.12), 0 0 70px rgba(253, 184, 51, 0.05);
-  animation: floatB 18s ease-in-out infinite alternate;
-}
-
-.planetSmall::after {
-  content: '';
-  position: absolute;
-  inset: -5px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 38% 32%,
-    transparent 55%,
-    rgba(253, 184, 51, 0.1) 80%,
-    transparent 100%
-  );
-}
-
-/* Tiny distant planet — mid-left */
-.planetTiny {
-  top: 1460px;
-  left: 3%;
-  width: 44px;
-  height: 44px;
-  background: radial-gradient(
-    circle at 40% 36%,
-    #8fc2e1 0%,
-    #3a7fa8 40%,
-    #0b3447 75%,
-    #02080f 100%
-  );
-  box-shadow: inset -4px -4px 10px rgba(0, 0, 0, 0.5),
-    0 0 16px rgba(143, 194, 225, 0.1);
-  animation: floatA 26s ease-in-out infinite alternate;
-  animation-delay: 5s;
+/* Lower page: lit limb of a second planet at the left edge */
+.planetLeft {
+  bottom: 520px;
+  left: -480px;
+  width: 593px;
+  height: 837px;
+  background-image: url('/assets/images/planet-gas-left.webp');
+  background-position: left center;
+  opacity: 0.6;
+  animation: floatB 20s ease-in-out infinite alternate;
 }
 
 @keyframes floatA {
@@ -349,6 +281,13 @@
   }
   100% {
     transform: translateZ(0) translateY(10px);
+  }
+}
+
+/* Content reaches the page edge below this width; keep the limb clear of it */
+@media (max-width: 1359px) {
+  .planetLeft {
+    display: none;
   }
 }
 
@@ -373,29 +312,13 @@
     margin-left: -320px;
   }
 
-  .planetLarge {
-    top: 640px;
-    right: -110px;
-    width: 160px;
-    height: 160px;
+  .planetCorner {
+    width: 300px;
+    height: 254px;
+    opacity: 0.45;
   }
 
-  .planetLarge::before {
-    width: 230px;
-    height: 58px;
-    margin-top: -29px;
-    margin-left: -115px;
-    border-width: 7px;
-  }
-
-  .planetSmall {
-    bottom: 560px;
-    left: -60px;
-    width: 90px;
-    height: 90px;
-  }
-
-  .planetTiny {
+  .planetLeft {
     display: none;
   }
 }
@@ -411,9 +334,8 @@
   .flareBottomCenter,
   .flareMid,
   .planet,
-  .planetLarge,
-  .planetSmall,
-  .planetTiny {
+  .planetCorner,
+  .planetLeft {
     animation: none;
   }
 }

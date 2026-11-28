@@ -107,9 +107,8 @@ export function Layout({ children, containerProps }: LayoutProps) {
   return (
     <Box className={styles.bg} {...containerProps}>
       {/* Planets */}
-      <div className={`${styles.planet} ${styles.planetLarge}`} />
-      <div className={`${styles.planet} ${styles.planetSmall}`} />
-      <div className={`${styles.planet} ${styles.planetTiny}`} />
+      <div aria-hidden className={`${styles.planet} ${styles.planetCorner}`} />
+      <div aria-hidden className={`${styles.planet} ${styles.planetLeft}`} />
 
       {/* Flares */}
       <div className={`${styles.flare} ${styles.flareTopLeft}`} />
