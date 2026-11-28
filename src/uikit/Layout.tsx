@@ -1,5 +1,6 @@
 import { Box, Flex } from '@chakra-ui/react';
 import type { BoxProps } from '@chakra-ui/react';
+import Head from 'next/head';
 import type { CSSProperties, ReactNode } from 'react';
 
 import { informations } from '@/config/config';
@@ -106,6 +107,26 @@ type LayoutProps = {
 export function Layout({ children, containerProps }: LayoutProps) {
   return (
     <Box className={styles.bg} {...containerProps}>
+      <Head>
+        {/* The corner planet is a CSS background, so the browser finds it
+            late; it is often the largest paint, so fetch it up front. */}
+        <link
+          rel='preload'
+          as='image'
+          href='/assets/images/planet-gas-corner-sm.webp'
+          media='(max-width: 767px)'
+          // lowercase attribute: React 18.2 does not know fetchPriority yet
+          {...{ fetchpriority: 'high' }}
+        />
+        <link
+          rel='preload'
+          as='image'
+          href='/assets/images/planet-gas-corner.webp'
+          media='(min-width: 768px)'
+          // lowercase attribute: React 18.2 does not know fetchPriority yet
+          {...{ fetchpriority: 'high' }}
+        />
+      </Head>
       {/* Planets */}
       <div aria-hidden className={`${styles.planet} ${styles.planetCorner}`} />
       <div aria-hidden className={`${styles.planet} ${styles.planetLeft}`} />

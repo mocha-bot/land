@@ -2,8 +2,8 @@ import {
   Box,
   Flex,
   HStack,
+  Icon,
   IconButton,
-  Image,
   Link,
   Text,
   VStack,
@@ -11,6 +11,7 @@ import {
 import { motion } from 'framer-motion';
 import getConfig from 'next/config';
 import dynamic from 'next/dynamic';
+import { SiDiscord, SiGithub, SiProducthunt } from 'react-icons/si';
 
 import { AnimateOnView } from '@/components/AnimateOnView/AnimateOnView';
 import Button from '@/uikit/Button';
@@ -22,17 +23,17 @@ const { publicRuntimeConfig } = getConfig();
 const socials = [
   {
     name: 'discord',
-    icon: '/assets/icons/discord-fill.svg',
+    icon: SiDiscord,
     href: publicRuntimeConfig.discordServerUrl,
   },
   {
     name: 'github',
-    icon: '/assets/icons/github-fill.svg',
+    icon: SiGithub,
     href: publicRuntimeConfig.githubUrl,
   },
   {
     name: 'product hunt',
-    icon: '/assets/icons/product-hunt-fill.svg',
+    icon: SiProducthunt,
     href: publicRuntimeConfig.productHuntUrl,
   },
 ];
@@ -134,22 +135,17 @@ export function Hero() {
           </HStack>
           <HStack gap={8} display={{ base: 'none', md: 'flex' }}>
             {socials.map((social) => (
-              <Link key={`social-${social.name}`} href={social.href}>
-                <IconButton
-                  isRound
-                  backgroundColor='rgba(255, 255, 255, 0.20)'
-                  aria-label={`${social.name} mocha`}
-                  icon={
-                    <Image
-                      src={social.icon}
-                      width={8}
-                      height={8}
-                      alt={`${social.name} Icon`}
-                    />
-                  }
-                  _hover={{ backgroundColor: 'rgba(255, 255, 255, 0.4)' }}
-                />
-              </Link>
+              <IconButton
+                key={`social-${social.name}`}
+                as={Link}
+                href={social.href}
+                isExternal
+                isRound
+                backgroundColor='rgba(255, 255, 255, 0.20)'
+                aria-label={`Mocha on ${social.name}`}
+                icon={<Icon as={social.icon} boxSize={5} color='white' />}
+                _hover={{ backgroundColor: 'rgba(255, 255, 255, 0.4)' }}
+              />
             ))}
           </HStack>
         </HStack>

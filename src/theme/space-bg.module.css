@@ -313,9 +313,12 @@
   }
 
   .planetCorner {
-    width: 300px;
-    height: 254px;
+    /* Kept smaller than the hero headline so the headline, not this
+       decorative image, is the page's largest paint on phones. */
+    width: 240px;
+    height: 204px;
     opacity: 0.45;
+    background-image: url('/assets/images/planet-gas-corner-sm.webp');
   }
 
   .planetLeft {
