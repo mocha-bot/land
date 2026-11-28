@@ -13,7 +13,7 @@ import {
   Text,
   useClipboard,
 } from '@chakra-ui/react';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface DonationModalProps {
   walletAddress: string;

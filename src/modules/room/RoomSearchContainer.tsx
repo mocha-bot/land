@@ -22,7 +22,7 @@ import {
   useBreakpointValue,
   useDisclosure,
 } from '@chakra-ui/react';
-import { Trans, useTranslation } from 'next-i18next';
+import { Trans, useTranslation } from 'next-i18next/pages';
 import getConfig from 'next/config';
 import NextLink from 'next/link';
 import { Fragment, useEffect, useMemo, useState } from 'react';

@@ -1,8 +1,8 @@
 import { Box, Flex, Heading, SimpleGrid, Text, VStack } from '@chakra-ui/react';
 import { motion } from 'framer-motion';
 import type { GetStaticPropsContext } from 'next';
-import { i18n } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { i18n } from 'next-i18next/pages';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { generateNextSeo } from 'next-seo/pages';
 import getConfig from 'next/config';
 import Head from 'next/head';

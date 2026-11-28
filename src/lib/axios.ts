@@ -35,12 +35,12 @@ export const axios: Axios = (config, schema) => {
             url: config.url,
             method: config.method,
             message: err.message,
-            errors: err.errors,
+            errors: err.issues,
             receivedData: err.issues,
           });
           reject({
             _type: 'DECODE_ERROR',
-            message: JSON.stringify(err.errors),
+            message: JSON.stringify(err.issues),
           });
         }
         if (err instanceof AxiosError) {

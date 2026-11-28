@@ -1,6 +1,6 @@
 import type { GetStaticPropsContext } from 'next';
-import { i18n, useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { i18n, useTranslation } from 'next-i18next/pages';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { generateNextSeo } from 'next-seo/pages';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -54,7 +54,11 @@ export default function Index() {
 
   // Handle errors
   if (error) {
-    type ApiError = { response?: { status: number }; status?: number; message?: string };
+    type ApiError = {
+      response?: { status: number };
+      status?: number;
+      message?: string;
+    };
     // Check if it's a 404 error (room not found)
     const isNotFoundError =
       (error as ApiError)?.response?.status === 404 ||

@@ -15,7 +15,6 @@ const securityHeaders = [
 const nextConfig = {
   i18n,
   reactStrictMode: true,
-  swcMinify: true,
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
@@ -57,7 +56,6 @@ const nextConfig = {
       },
     ],
   },
-  optimizeFonts: true,
 };
 
 module.exports = nextConfig;
