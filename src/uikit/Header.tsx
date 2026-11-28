@@ -24,6 +24,7 @@ import NextImage from 'next/image';
 import NextLink from 'next/link';
 import { useEffect, useState } from 'react';
 
+import { hasSessionHint } from '@/lib/session';
 import { solutions } from '@/modules/solutions/data';
 import { SolutionCard } from '@/modules/solutions/SolutionCard';
 
@@ -350,6 +351,11 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    if (!hasSessionHint()) {
+      setUser(null);
+      return;
+    }
+
     fetch(`${publicRuntimeConfig.apiBaseUrl}/api/v1/user/me`, {
       credentials: 'include',
     })

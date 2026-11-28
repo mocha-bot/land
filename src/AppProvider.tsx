@@ -4,6 +4,7 @@ import getConfig from 'next/config';
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 
+import { hasSessionHint } from './lib/session';
 import { theme } from './theme';
 
 const queryClient = new QueryClient();
@@ -39,6 +40,10 @@ function SessionWatcher() {
 
     async function checkSession() {
       if (document.hidden) {
+        return;
+      }
+      // Never-logged-in visitors have no session to watch; skip the 401.
+      if (!wasAuthenticated && !hasSessionHint()) {
         return;
       }
       try {

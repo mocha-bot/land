@@ -2,6 +2,7 @@ import getConfig from 'next/config';
 import { z } from 'zod';
 
 import { axios } from '@/lib/axios';
+import { hasSessionHint } from '@/lib/session';
 
 import type { Package } from './types';
 
@@ -19,6 +20,10 @@ const UserSchema = z.object({
 export type CurrentUser = z.infer<typeof UserSchema>['data'];
 
 export const getCurrentUser = async (): Promise<CurrentUser | null> => {
+  if (!hasSessionHint()) {
+    return null;
+  }
+
   try {
     const url = `${publicRuntimeConfig.apiBaseUrl}/api/v1/user/me`;
     const response = await axios(
