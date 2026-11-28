@@ -10,7 +10,8 @@
     "lint:fix": "next lint --fix",
     "prepare": "husky install",
     "format": "prettier --write .",
-    "test": "jest"
+    "test": "jest",
+    "seo:room-slugs": "node scripts/update-room-slugs.mjs"
   },
   "dependencies": {
     "@chakra-ui/icons": "2.1.1",

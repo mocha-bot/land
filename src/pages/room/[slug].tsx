@@ -14,6 +14,7 @@ import {
   SITE_URL,
 } from '@/config/seo';
 import { breadcrumbJsonLd, jsonLdScriptProps } from '@/config/structuredData';
+import { serverApiHeaders } from '@/lib/serverApi';
 import { RoomDetailContainer } from '@/modules/room/detail/RoomDetailContainer';
 import { RoomDetailSkeleton } from '@/modules/room/RoomDetailSkeleton';
 import type { Room } from '@/modules/room/roomEntity';
@@ -42,11 +43,9 @@ export default function Index({ room: serverRoom }: RoomPageProps) {
     return (
       <>
         <Head>
-          {generateNextSeo({
-            title: 'Loading room',
-            noindex: true,
-            nofollow: true,
-          })}
+          {/* No noindex here: when the server could not reach the API this is
+              the HTML crawlers get, and Googlebot renders the real room. */}
+          {generateNextSeo({ title: 'Discord community room' })}
         </Head>
         <RoomDetailSkeleton />
       </>
@@ -183,11 +182,12 @@ export async function getStaticProps({
 
   let room: Room | null = null;
   try {
-    const result = await searchRoom({ slug, limit: 1 });
+    const result = await searchRoom({ slug, limit: 1 }, serverApiHeaders());
     room = result.rooms.find((r) => r.slug === slug) ?? null;
   } catch {
-    // API unreachable: serve the client-side loader and retry soon.
-    return { props: { ...translations, room: null }, revalidate: 30 };
+    // API unreachable from the server (e.g. Cloudflare challenge): serve the
+    // client-side loader; the browser fetches the room.
+    return { props: { ...translations, room: null }, revalidate: 300 };
   }
 
   if (!room) {

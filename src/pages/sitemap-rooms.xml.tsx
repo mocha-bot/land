@@ -1,6 +1,8 @@
 import type { GetServerSideProps } from 'next';
 
 import { SITE_URL } from '@/config/seo';
+import fallbackSlugs from '@/data/roomSlugs.json';
+import { serverApiHeaders } from '@/lib/serverApi';
 import { searchRoom } from '@/modules/room/roomService';
 
 const PAGE_SIZE = 100;
@@ -20,7 +22,10 @@ async function listRoomSlugs(): Promise<string[]> {
 
   for (let page = 1; page <= MAX_PAGES; page += 1) {
     // eslint-disable-next-line no-await-in-loop
-    const { rooms, pagination } = await searchRoom({ page, limit: PAGE_SIZE });
+    const { rooms, pagination } = await searchRoom(
+      { page, limit: PAGE_SIZE },
+      serverApiHeaders(),
+    );
     rooms.forEach((room) => {
       if (room.slug) {
         slugs.push(room.slug);
@@ -42,8 +47,12 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   try {
     slugs = await listRoomSlugs();
   } catch {
-    // Serve an empty (still valid) sitemap rather than an error page.
     slugs = [];
+  }
+  if (slugs.length === 0) {
+    // API not reachable from the server: use the committed snapshot
+    // (refresh with `npm run seo:room-slugs`).
+    slugs = fallbackSlugs as string[];
   }
 
   const urls = slugs
