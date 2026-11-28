@@ -112,7 +112,7 @@ const steps: StepProps[] = [
       'Browse public rooms on mocha-bot.xyz/search. Each room page shows its name, description, rating, and how many servers have already joined. When you find one you like, click "Join Room" to get the room ID.',
     commandLabel: 'Room page',
     command: 'mocha-bot.xyz/room/<slug>',
-    tip: 'The room ID looks like rm_xxxxxx. Copy it directly from the Join Room modal — you will need it in the next step.',
+    tip: 'The room ID looks like ROOM-xxxxxxxxx. Copy it directly from the Join Room modal — you will need it in the next step.',
   },
   {
     step: 3,
